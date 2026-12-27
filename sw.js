@@ -2,7 +2,7 @@
    ارفع V مع كلّ تغيير في assets أو content، وإلّا بقي التطبيق المثبَّت على نسخته القديمة.
    ذاكرة التسجيلات AUDIO مستقلّةٌ عن V فلا تُمحى مع التحديث: اسم الملفّ بصمة نصّه.
    وإن أُعيد توليد تسجيلٍ لنصٍّ لم يتغيّر (لتصحيح نطقه) فارفع رقم AUDIO هنا وفي assets/app.js. */
-const V = "en-course-v5-0";
+const V = "en-course-v5-1";
 const AUDIO = "en-audio-1";
 const UNITS = Array.from({ length: 24 }, (_, i) => "./content/unit-" + String(i + 1).padStart(2, "0") + ".json");
 const CORE = [
