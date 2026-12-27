@@ -151,8 +151,7 @@
        "q": "<code dir=ltr>She ___ (not / finish) her homework yet.</code>",
        "a": [
         "has not finished",
-        "hasn't finished",
-        "has not finished."
+        "hasn't finished"
        ],
        "why": "yet ← نفي المضارع التامّ."
       },
@@ -161,8 +160,7 @@
        "q": "<code dir=ltr>I ___ (never / see) snow.</code>",
        "a": [
         "have never seen",
-        "'ve never seen",
-        "have never seen."
+        "'ve never seen"
        ],
        "why": "never يقع بين have والتصريف الثالث."
       },
@@ -171,8 +169,7 @@
        "q": "<code dir=ltr>They ___ (just / arrive).</code>",
        "a": [
         "have just arrived",
-        "'ve just arrived",
-        "have just arrived."
+        "'ve just arrived"
        ],
        "why": "just ← حدثٌ قريب جدّاً."
       },
@@ -182,7 +179,7 @@
        "a": [
         "I have lived here for two years",
         "I've lived here for two years",
-        "I have lived here for two years."
+        "I have been living here for two years"
        ],
        "why": "خطآن: الزمن، و since مع مدّة."
       },
@@ -192,7 +189,8 @@
        "a": [
         "Have you been there before?",
         "Have you gone there before?",
-        "Have you been there before"
+        "Have you ever been there before",
+        "Did you go there before"
        ],
        "why": "بعد have يأتي التصريف الثالث لا الثاني."
       },
@@ -200,8 +198,7 @@
        "t": "correct",
        "q": "صحّح: <code dir=ltr>I have seen him yesterday.</code>",
        "a": [
-        "I saw him yesterday",
-        "I saw him yesterday."
+        "I saw him yesterday"
        ],
        "why": "yesterday وقتٌ محدّد ← ماضٍ بسيط."
       },
@@ -547,7 +544,7 @@
     {
      "type": "note",
      "title": "ترتيب الاستماع",
-     "html": "<b>١.</b> مرّة ١٫٠× دون نصّ. <b>٢.</b> مرّة ٠٫٧× مع النصّ. <b>٣.</b> محاكاة سطراً سطراً. <b>٤.</b> مرّة ١٫٣×.<br><br>ركّز هنا على <b>have/has</b> المختزلة — ستسمعها كـ «ڤ» و«ز» فقط."
+     "html": "<b>١.</b> استمع مرّةً والنصّ مخفيّ، والتقط الفكرة العامّة.<br><b>٢.</b> أظهر النصّ واسمعه ثانيةً بالسرعة نفسها.<br><b>٣.</b> «ترديد»: كرّر خلف كلّ سطر.<br><b>٤.</b> ارفع السرعة درجةً واسمعه مرّةً أخيرة.<br><br>ركّز هنا على <b>have/has</b> المختزلة — ستسمعها كـ «ڤ» و«ز» فقط."
     },
     {
      "type": "dialogue",
@@ -701,8 +698,7 @@
        "say": "I've workd in marketing fer about four years",
        "a": [
         "I've worked in marketing for about four years",
-        "I have worked in marketing for about four years",
-        "ive worked in marketing for about four years"
+        "I have worked in marketing for about four years"
        ],
        "why": "<code dir=ltr>I have</code> → «آيڤ» · <code dir=ltr>for</code> → «فَر»."
       },
@@ -710,8 +706,7 @@
        "t": "dict",
        "say": "Hav ya managed a team before?",
        "a": [
-        "Have you managed a team before?",
-        "have you managed a team before"
+        "Have you managed a team before?"
        ],
        "why": "<code dir=ltr>have you</code> → «هاڤ يَ»."
       },
@@ -720,8 +715,7 @@
        "say": "We've tesded everything twice since then",
        "a": [
         "We've tested everything twice since then",
-        "We have tested everything twice since then",
-        "weve tested everything twice since then"
+        "We have tested everything twice since then"
        ],
        "why": "tested تُنطق بـ d مرتدّة ومقطع id."
       },
@@ -730,8 +724,7 @@
        "say": "I've pickd up new sectors quickly",
        "a": [
         "I've picked up new sectors quickly",
-        "I have picked up new sectors quickly",
-        "ive picked up new sectors quickly"
+        "I have picked up new sectors quickly"
        ],
        "why": "picked up تلتصق، و ed تُنطق t."
       }
@@ -975,7 +968,8 @@
        "a": [
         "I have five years of experience",
         "I have 5 years of experience",
-        "I have five years of experience."
+        "I have {five years'|5 years'} experience",
+        "I have got five years of experience"
        ],
        "why": "تلزم of بين المدّة وexperience."
       },
@@ -1185,8 +1179,7 @@
        "q": "<code dir=ltr>I ___ (never / be) to Spain.</code>",
        "a": [
         "have never been",
-        "'ve never been",
-        "have never been."
+        "'ve never been"
        ],
        "why": "never + التصريف الثالث been."
       },
@@ -1195,8 +1188,7 @@
        "q": "<code dir=ltr>He ___ (just / leave).</code>",
        "a": [
         "has just left",
-        "'s just left",
-        "has just left."
+        "'s just left"
        ],
        "why": "leave ← left."
       },
@@ -1205,8 +1197,7 @@
        "q": "<code dir=ltr>They ___ (write) three reports so far.</code>",
        "a": [
         "have written",
-        "'ve written",
-        "have written."
+        "'ve written"
        ],
        "why": "write ← written، وso far تصاحب التامّ."
       },
@@ -1224,8 +1215,7 @@
        "t": "correct",
        "q": "صحّح: <code dir=ltr>I have seen him yesterday.</code>",
        "a": [
-        "I saw him yesterday",
-        "I saw him yesterday."
+        "I saw him yesterday"
        ],
        "why": "yesterday ← ماضٍ بسيط."
       },
@@ -1233,8 +1223,7 @@
        "t": "correct",
        "q": "صحّح: <code dir=ltr>She has went to the bank.</code>",
        "a": [
-        "She has gone to the bank",
-        "She has gone to the bank."
+        "She has gone to the bank"
        ],
        "why": "التصريف الثالث gone لا went."
       },
@@ -1244,7 +1233,7 @@
        "a": [
         "I have worked here for three years",
         "I've worked here for three years",
-        "I have worked here for three years."
+        "I have been working here for three years"
        ],
        "why": "خطآن: الزمن، و since مع مدّة."
       },
@@ -1278,8 +1267,7 @@
        "say": "I've bin here fer two years",
        "a": [
         "I've been here for two years",
-        "I have been here for two years",
-        "ive been here for two years"
+        "I have been here for two years"
        ],
        "why": "been → «بِن» · for → «فَر»."
       },
@@ -1287,8 +1275,7 @@
        "t": "dict",
        "say": "Hav ya ever tried it?",
        "a": [
-        "Have you ever tried it?",
-        "have you ever tried it"
+        "Have you ever tried it?"
        ],
        "why": "have you → «هاڤ يَ»."
       },

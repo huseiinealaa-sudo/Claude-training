@@ -161,7 +161,10 @@
        "q": "<code dir=ltr>Under no circumstances ___ you share the file.</code>",
        "a": [
         "should",
-        "must"
+        "must",
+        "can",
+        "may",
+        "will"
        ],
        "why": "قلبٌ بعد ظرفٍ منفيّ."
       },
@@ -169,7 +172,8 @@
        "t": "correct",
        "q": "صحّح: <code dir=ltr>Rarely a policy survives its first year.</code>",
        "a": [
-        "Rarely does a policy survive its first year"
+        "Rarely does a policy survive its first year",
+        "A policy rarely survives its first year"
        ],
        "why": "Rarely يستدعي القلب بـdoes."
       },
@@ -192,8 +196,7 @@
        "t": "dict",
        "say": "Wud-I'm sayin iz thad nobody checkt it",
        "a": [
-        "What I'm saying is that nobody checked it",
-        "What Im saying is that nobody checked it"
+        "What I'm saying is that nobody checked it"
        ],
        "why": "what I ← وودآي، وchecked it بالربط."
       }
@@ -651,13 +654,13 @@
        "t": "mcq",
        "q": "<code dir=ltr>It was the board that asked for a date</code> emphasises",
        "opts": [
-        "what they asked for",
         "who asked",
+        "what they asked for",
         "when they asked",
         "why they asked"
        ],
        "a": 0,
-       "why": "التركيز على المطلوب: موعدٌ لا وحدة."
+       "why": "الجملة المشطورة تُبرز ما يقع بين <code dir=ltr>It was</code> و<code dir=ltr>that</code>: مَن طلب — مجلس الإدارة لا غيره."
       },
       {
        "t": "mcq",
@@ -681,8 +684,7 @@
        "t": "dict",
        "say": "Thats not wud-I'm argyooin",
        "a": [
-        "That's not what I'm arguing",
-        "Thats not what Im arguing"
+        "That's not what I'm arguing"
        ],
        "why": "what I'm ← وودآيم."
       },
@@ -698,8 +700,7 @@
        "t": "dict",
        "say": "I'll concede the sample iz small",
        "a": [
-        "I'll concede the sample is small",
-        "Ill concede the sample is small"
+        "I'll concede the sample is small"
        ],
        "why": "sample is ← سامبلِز بالربط."
       },
@@ -715,8 +716,7 @@
        "t": "dict",
        "say": "Thats the reel risk an I don hav an anser",
        "a": [
-        "That's the real risk and I don't have an answer",
-        "Thats the real risk and I dont have an answer"
+        "That's the real risk and I don't have an answer"
        ],
        "why": "don't ← دون بسقوط t."
       }
@@ -998,7 +998,8 @@
        "q": "صحّح: <code dir=ltr>In my point of view, the premise is weak.</code>",
        "a": [
         "From my point of view, the premise is weak",
-        "In my view, the premise is weak"
+        "In my view, the premise is weak",
+        "{From my point of view|In my view|In my opinion|From my perspective}, the premise is weak"
        ],
        "why": "from my point of view أو in my view."
       },
@@ -1007,7 +1008,8 @@
        "q": "صحّح: <code dir=ltr>Let me explain you the counterargument.</code>",
        "a": [
         "Let me explain the counterargument",
-        "Let me explain the counterargument to you"
+        "Let me explain the counterargument to you",
+        "Let me explain the counterargument {to you|for you|}"
        ],
        "why": "explain لا تأخذ مفعولاً شخصيّاً مباشراً."
       },
@@ -1219,7 +1221,9 @@
        "a": [
         "should",
         "must",
-        "may"
+        "may",
+        "can",
+        "will"
        ],
        "why": "قلبٌ بعد ظرفٍ منفيّ."
       },
@@ -1243,7 +1247,8 @@
        "t": "correct",
        "q": "صحّح: <code dir=ltr>Rarely a manager admits that.</code>",
        "a": [
-        "Rarely does a manager admit that"
+        "Rarely does a manager admit that",
+        "A manager rarely admits that"
        ],
        "why": "Rarely تستدعي القلب."
       },
@@ -1261,7 +1266,8 @@
        "q": "صحّح: <code dir=ltr>In my point of view, it is misleading.</code>",
        "a": [
         "From my point of view, it is misleading",
-        "In my view, it is misleading"
+        "In my view, it is misleading",
+        "{From my point of view|In my view|In my opinion|From my perspective}, it is misleading"
        ],
        "why": "from my point of view."
       },
@@ -1270,7 +1276,8 @@
        "q": "صحّح: <code dir=ltr>Let me explain you why.</code>",
        "a": [
         "Let me explain why",
-        "Let me explain to you why"
+        "Let me explain to you why",
+        "Let me explain {why|to you why|the reason}"
        ],
        "why": "explain بلا مفعولٍ شخصيّ مباشر."
       },
@@ -1309,8 +1316,7 @@
        "t": "dict",
        "say": "Wud-I'm sayin iz thad nobody ownz it",
        "a": [
-        "What I'm saying is that nobody owns it",
-        "What Im saying is that nobody owns it"
+        "What I'm saying is that nobody owns it"
        ],
        "why": "what I'm ← وودآيم."
       },
@@ -1326,8 +1332,7 @@
        "t": "dict",
        "say": "I'll grant ya that, but heerz the thing",
        "a": [
-        "I'll grant you that, but here's the thing",
-        "Ill grant you that but heres the thing"
+        "I'll grant you that, but here's the thing"
        ],
        "why": "grant you ← جرانتيَ."
       },

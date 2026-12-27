@@ -1,9 +1,7 @@
-/* اختبار ميزات النسخة ٣: الأصوات · أوضاع الحوار · فحص النطق · مفرداتي · التخطّي · الهدف · الإعدادات
-   محرّك النطق والتعرّف على الكلام مُحاكى: نعطي الصفحة قائمة أصواتٍ كالتي في آيباد،
+/* اختبار ميزات النسخة ٣ بصوت الجهاز (nat: 0): الأصوات · أوضاع الحوار · فحص النطق · مفرداتي · التخطّي · الهدف · الإعدادات
+   الصوت المسجَّل له اختباره في test-v5.mjs. محرّك النطق والتعرّف على الكلام هنا مُحاكى: نعطي الصفحة قائمة أصواتٍ كالتي في آيباد،
    ونسجّل كلّ جملةٍ تُنطق وبأيّ صوتٍ وطبقة — فنتحقّق ممّا سيسمعه المستخدم فعلاً. */
-import { chromium, devices } from '/opt/node22/lib/node_modules/playwright/index.mjs';
-const BASE = process.env.BASE || 'http://127.0.0.1:8099';
-const U = `${BASE}/English-A2-to-B2.html`;
+import { chromium, devices, U, day } from './lib.mjs';
 const ok = [], bad = []; const ck = (c, m) => (c ? ok : bad).push(m);
 const errs = [];
 
@@ -54,7 +52,7 @@ async function open(state, voices = IPAD_VOICES) {
   p.on('console', m => { if (m.type() === 'error' && !/favicon|fonts|Failed to load/i.test(m.text())) errs.push(m.text()); });
   return { b, p };
 }
-const base = extra => Object.assign({ v: 2, done: {}, srs: {}, errors: [], streak: { count: 0 }, writes: {}, rate: 1, tests: {} }, extra || {});
+const base = extra => Object.assign({ v: 2, done: {}, srs: {}, errors: [], streak: { count: 0 }, writes: {}, rate: 1, tests: {}, nat: 0 }, extra || {});
 const spoken = p => p.evaluate(() => window.__spoken.slice());
 const state = p => p.evaluate(() => JSON.parse(localStorage.getItem('en-course-v2')));
 const until = async (p, fn, ms = 12000) => { const t = Date.now(); while (Date.now() - t < ms) { if (await p.evaluate(fn)) return true; await p.waitForTimeout(100); } return false; };
@@ -67,15 +65,14 @@ const until = async (p, fn, ms = 12000) => { const t = Date.now(); while (Date.n
   ck(n === 14, 'أسطر الحوار = ' + n);
   ck(await p.locator('.line.g-f').count() > 0 && await p.locator('.line.g-m').count() > 0, 'كلّ سطرٍ موسوم بجنس متكلّمه (Maya امرأة · Omar رجل)');
 
-  /* الزرّ الكبير لا يفيض نصّه خارج إطاره (الخلل الظاهر في لقطة الآيباد) */
-  const fit = await p.locator('.play-all').evaluate(e => { const r = e.getBoundingClientRect(), s = e.querySelector('span').getBoundingClientRect(); return s.top >= r.top - 1 && s.bottom <= r.bottom + 1 && s.left >= r.left - 1 && s.right <= r.right + 1; });
-  ck(fit, 'نصّ «استمع إلى الحوار كاملاً» داخل إطار الزرّ');
+  const bx = await p.locator('.play-all').boundingBox();
+  ck(bx.width >= 44 && bx.height >= 44, 'زرّ التشغيل كبيرٌ يكفي للإصبع (' + Math.round(bx.width) + ' نقطة)');
 
-  await p.evaluate(() => { window.__spoken = []; });   // سؤال الاستماع في الدرس ينطق تلقائيّاً عند فتحه
   await p.locator('.play-all').click();
   await p.waitForTimeout(400);
   ck(await p.locator('.line.play').count() === 1, 'السطر الجاري مُبرَز أثناء التشغيل');
-  ck((await p.locator('.play-all').innerText()).includes('أوقف'), 'الزرّ يتحوّل إلى «أوقف» أثناء التشغيل');
+  ck((await p.locator('.play-all').getAttribute('aria-label')).includes('إيقاف'), 'الزرّ يتحوّل إلى إيقافٍ مؤقّت أثناء التشغيل');
+  ck(await p.locator('.dock').isVisible(), 'والمشغّل السفليّ يرافقك أثناء التمرير');
   await until(p, () => window.__spoken.length >= 14 && !document.querySelector('.line.play'));
   const sp = await spoken(p);
   ck(sp.length === 14, 'نُطق الحوار ١٤ جملةً منفصلة لا نصّاً واحداً (' + sp.length + ')');
@@ -85,25 +82,29 @@ const until = async (p, fn, ms = 12000) => { const t = Date.now(); while (Date.n
   ck(vMaya.size === 1 && vMaya.has('Samantha'), 'Maya بصوت امرأة ثابت: ' + [...vMaya]);
   ck(vOmar.size === 1 && vOmar.has('Aaron'), 'Omar بصوت رجل ثابت: ' + [...vOmar]);
   ck(!sp.some(x => /Bells|Majed/.test(x.voice || '')), 'لا يُستعمل صوتٌ هزليّ ولا صوتٌ غير إنجليزيّ');
-  ck(sp.every(x => x.rate === 1), 'السرعة المختارة تُطبَّق على كلّ سطر');
+  const slow = await p.evaluate(() => SPEED[1].dev);
+  ck(sp.every(x => x.rate === slow), 'السرعة البطيئة تُطبَّق على كلّ سطر (' + slow + '×)');
+  ck(await p.locator('.heard').isVisible(), 'وبعد الحوار يسألك: كم فهمت؟');
 
   /* الإيقاف */
   await p.evaluate(() => { window.__spoken = []; });
   await p.locator('.play-all').click(); await p.waitForTimeout(600);
   await p.locator('.play-all').click(); await p.waitForTimeout(900);
   const c1 = (await spoken(p)).length; await p.waitForTimeout(900);
-  ck(c1 > 0 && (await spoken(p)).length === c1 && !(await p.locator('.line.play').count()), 'الضغط ثانيةً يوقف التشغيل فعلاً');
+  ck(c1 > 0 && (await spoken(p)).length === c1, 'الضغط ثانيةً يوقف التشغيل مؤقّتاً');
+  await p.locator('.dk-x').click(); await p.waitForTimeout(200);
+  ck(!(await p.locator('.line.play').count()) && !(await p.locator('.dock').count()), 'وإغلاق المشغّل ينهيه وينظّف السطر');
 
   /* زرّ السطر بصوت متكلّمه */
   await p.evaluate(() => { window.__spoken = []; });
   await p.locator('.line.g-m .spk').first().click(); await p.waitForTimeout(250);
   ck((await spoken(p))[0]?.voice === 'Aaron', 'زرّ سطر Omar ينطقه بصوت Omar');
 
-  /* السرعة ٠٫٧ */
-  await p.locator('.rate button').first().click();
+  /* السرعة الطبيعيّة */
+  await p.locator('.sp-seg button').nth(2).click();
   await p.evaluate(() => { window.__spoken = []; });
   await p.locator('.line.g-f .spk').first().click(); await p.waitForTimeout(250);
-  ck((await spoken(p))[0]?.rate === 0.7, 'زرّ السطر يتبع السرعة ٠٫٧×');
+  ck((await spoken(p))[0]?.rate === await p.evaluate(() => SPEED[3].dev), 'زرّ السطر يتبع السرعة المختارة');
 
   /* ════ ٢) الترديد ════ */
   await p.evaluate(() => { window.__spoken = []; });
@@ -211,30 +212,31 @@ const until = async (p, fn, ms = 12000) => { const t = Date.now(); while (Date.n
   await p.goto(U + '#/unit/unit-01/4'); await p.waitForTimeout(1000);
   const tw = p.locator('.rd-en .tw').nth(5);
   const word = (await tw.innerText()).toLowerCase();
-  await tw.click(); await p.waitForTimeout(300);
-  ck(await p.locator('.sheet').isVisible(), 'لمس كلمة في القراءة يفتح ورقة الإضافة');
+  await tw.click(); await p.waitForSelector('.sh-f .btn');
+  ck(await p.locator('.sheet').isVisible(), 'لمس كلمة في القراءة يفتح ورقتها');
   ck((await p.locator('.sh-ctx').innerText()).length > word.length, 'وتعرض جملتها');
+  if (await p.locator('.sh-ed').count()) await p.locator('.sh-ed').click();
   await p.locator('.sh-inp').fill('معنى تجريبيّ');
-  await p.locator('.sheet .btn.cta').click(); await p.waitForTimeout(400);
+  await p.locator('.sh-add').click(); await p.waitForTimeout(400);
   const st = await state(p);
   ck(st.mine[word] && st.mine[word].ar === 'معنى تجريبيّ', 'حُفظت «' + word + '» بمعناها');
   ck(!!st.srs['mine/' + word], 'ودخلت التكرار المتباعد');
   /* الكلمات في الحوار أيضاً */
   await p.goto(U + '#/unit/unit-01/3'); await p.waitForTimeout(900);
-  await p.locator('.line .dlg-en .tw', { hasText: 'designer' }).first().click(); await p.waitForTimeout(300);
-  await p.locator('.sheet .btn.cta').click(); await p.waitForTimeout(300);
-  ck(!!(await state(p)).mine.designer, 'وكلمة من الحوار (designer) بلا معنى مكتوب');
+  await p.locator('.line .dlg-en .tw', { hasText: 'designer' }).first().click(); await p.waitForSelector('.sh-add');
+  await p.locator('.sh-add').click(); await p.waitForTimeout(400);
+  ck((await state(p)).mine.designer?.ar === 'مصمّم', 'وكلمة من الحوار (designer) تُحفظ بمعناها الجاهز');
   /* المراجعة تعرضها */
   await p.evaluate(() => { const s = JSON.parse(localStorage.getItem('en-course-v2')); s.srs = { 'mine/designer': { box: 0, due: 1, seen: 0, miss: 0 } }; localStorage.setItem('en-course-v2', JSON.stringify(s)); });
   await p.goto(U + '#/review'); await p.reload(); await p.waitForTimeout(1200);
-  ck((await p.locator('.card3 .word').innerText()).trim() === 'designer', 'كلمتك تأتيك في المراجعة');
-  await p.locator('.btn', { hasText: 'اعرض المعنى' }).click(); await p.waitForTimeout(500);
-  ck((await p.locator('.face.b').innerText()).includes('designer'), 'وعلى ظهرها جملتها');
+  ck((await p.locator('.fc .word').innerText()).trim() === 'designer', 'كلمتك تأتيك في المراجعة');
+  await p.locator('.flip').click(); await p.waitForTimeout(300);
+  ck((await p.locator('.fc-b').innerText()).includes('designer'), 'وتحتها جملتها');
   await p.locator('.grade .g2').click(); await p.waitForTimeout(300);
   ck((await state(p)).log && Object.values((await state(p)).log)[0].rev === 1, 'المراجعة تُحتسب في سجلّ اليوم');
   /* الشاشة والحذف */
   await p.goto(U + '#/'); await p.waitForTimeout(800);
-  ck((await p.locator('.mine-cta').innerText()).includes('٢'), 'زرّ «مفرداتي» يعرض العدد');
+  ck((await p.locator('.mine-cta').innerText()).includes('كلمتان'), 'زرّ «مفرداتي» يعرض العدد');
   await p.goto(U + '#/words'); await p.waitForTimeout(500);
   ck(await p.locator('.word-i').count() === 2, 'شاشة مفرداتي تعرض الكلمتين');
   await p.locator('.word-i .sh-x').first().click(); await p.waitForTimeout(300);
@@ -255,16 +257,18 @@ const until = async (p, fn, ms = 12000) => { const t = Date.now(); while (Date.n
   ck(await p.locator('.note.skip').isVisible(), 'لوحة «اختبار التخطّي» ظاهرة في وحدةٍ لم تكتمل');
   await p.locator('.skip-btn').click(); await p.waitForTimeout(900);
   ck(/\/7$/.test(await p.evaluate(() => location.hash)), 'تنقلك إلى يوم الاختبار مباشرةً');
-  await p.locator('.btn.ok').click(); await p.waitForTimeout(500);
+  await p.locator('.fin-b').click(); await p.waitForTimeout(500);
   ck(!(await state(p))?.tests?.['unit-01'], 'زرّ الإنهاء قبل الإجابة لا يحتسب الاختبار (كان ثغرةً تمنح ١٠٠٪)');
   /* رسوب */
-  await p.evaluate(() => { ctx.scores = [0.6]; });
-  await p.locator('.btn.ok').click(); await p.waitForTimeout(500);
+  await p.evaluate(() => { ctx.sc[ctx.quizzes[0].key] = 0.6; });
+  await p.locator('.fin-b').click(); await p.waitForTimeout(500);
   let st = await state(p);
   ck(st.tests['unit-01'] && !st.tests['unit-01'].passed, 'الرسوب يُسجَّل ولا يفتح شيئاً');
+  ck((await p.locator('.end').innerText()).includes('٦٠٪'), 'والملخّص يقول نتيجتك وما تحتاجه');
   /* نجاح */
-  await p.evaluate(() => { ctx.scores = [0.9]; });
-  await p.locator('.btn.ok').click(); await p.waitForTimeout(1200);
+  await p.locator('.end .btn', { hasText: 'أعد الاختبار' }).click(); await p.waitForSelector('.fin-b');
+  await p.evaluate(() => { ctx.sc[ctx.quizzes[0].key] = 0.9; });
+  await p.locator('.fin-b').click(); await p.waitForTimeout(600);
   st = await state(p);
   ck(st.tests['unit-01'].passed && st.tests['unit-01'].skip === 1, 'النجاح بـ٩٠٪ يُسجَّل اجتيازاً بالتخطّي');
   await p.goto(U + '#/'); await p.waitForTimeout(1500);
@@ -276,8 +280,7 @@ const until = async (p, fn, ms = 12000) => { const t = Date.now(); while (Date.n
 
 /* ════ ١٠) الهدف اليوميّ والأسبوع والإعدادات ════ */
 {
-  const k = new Date().toISOString().slice(0, 10);
-  const y = new Date(Date.now() - 864e5).toISOString().slice(0, 10);
+  const k = day(0), y = day(1);
   const { b, p } = await open(base({ goal: 30, log: { [k]: { sec: 600, les: 1, rev: 0 }, [y]: { sec: 2400, les: 2, rev: 5, hit: 1 } } }));
   await p.goto(U); await p.waitForTimeout(1500);
   const gt = await p.locator('.goal-t').innerText();

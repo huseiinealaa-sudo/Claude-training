@@ -1,0 +1,99 @@
+name: build-audio
+# يولّد تسجيلات التطبيق الناقصة وحدها، ثمّ يضيفها إلى الفرع نفسه.
+# يعمل عند تغيّر المحتوى أو قواميس النطق على فرع تطوير، أو يدويّاً من تبويب Actions.
+on:
+  workflow_dispatch:
+  push:
+    branches: ["feature/**"]
+    paths: ["content/**", "assets/voice.js", "tools/voice/*.txt", "tools/audio-jobs.mjs", "tools/build_audio.py", ".github/workflows/build-audio.yml"]
+concurrency:
+  group: build-audio-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: write
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      shards: ${{ steps.p.outputs.shards }}
+      n: ${{ steps.p.outputs.n }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: |
+          node tools/audio-jobs.mjs --prune | tee /tmp/out
+          m=$(sed -E 's/.*ناقص ([0-9]+).*/\1/' /tmp/out)
+          n=$(( (m + 449) / 450 )); [ $n -gt 20 ] && n=20
+          echo "n=$n" >> "$GITHUB_OUTPUT"
+          if [ "$n" -eq 0 ]; then echo 'shards=[]' >> "$GITHUB_OUTPUT"; else echo "shards=[$(seq -s, 0 $((n-1)))]" >> "$GITHUB_OUTPUT"; fi
+  build:
+    needs: plan
+    if: needs.plan.outputs.n != '0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJson(needs.plan.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/cache@v4
+        with: { path: models, key: voice-models-1 }
+      - name: النماذج
+        run: |
+          mkdir -p models/whisper && cd models
+          K=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
+          [ -s kokoro.onnx ] || curl -fsSL --retry 4 -o kokoro.onnx $K/kokoro-v1.0.onnx
+          [ -s voices.bin ]  || curl -fsSL --retry 4 -o voices.bin  $K/voices-v1.0.bin
+          if [ ! -s whisper/base.en-tokens.txt ]; then
+            curl -fsSL --retry 4 -o w.tar.bz2 https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-whisper-base.en.tar.bz2
+            tar xjf w.tar.bz2 && cp sherpa-onnx-whisper-base.en/base.en-{encoder,decoder}.int8.onnx sherpa-onnx-whisper-base.en/base.en-tokens.txt whisper/ && rm -rf w.tar.bz2 sherpa-onnx-whisper-base.en
+          fi
+      - name: المكتبات
+        run: |
+          pip install -q "kokoro-onnx==0.7.0" "misaki[en]==0.9.4" "lameenc==1.9.0" "sherpa-onnx==2.0.4" soundfile \
+            https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
+          pip uninstall -q -y spacy-curated-transformers curated-transformers curated-tokenizers || true
+      - run: node tools/audio-jobs.mjs --prune
+      - run: python tools/build_audio.py --models models --shard ${{ matrix.shard }} --of ${{ needs.plan.outputs.n }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shard-${{ matrix.shard }}
+          path: |
+            audio
+            tools/voice/report-*.json
+          compression-level: 0
+          retention-days: 3
+  collect:
+    needs: [plan, build]
+    if: always() && needs.plan.result == 'success' && (needs.build.result == 'success' || needs.build.result == 'failure' || needs.build.result == 'skipped')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        if: needs.plan.outputs.n != '0'
+        with: { path: /tmp/shards }
+      - run: |
+          node tools/audio-jobs.mjs --prune
+          for d in /tmp/shards/*; do [ -d "$d/audio" ] && cp -rn "$d/audio" . ; cp -f "$d"/tools/voice/report-*.json tools/voice/ 2>/dev/null; done
+          python3 - <<'PY'
+          import json, glob, os
+          p = "tools/voice/report.json"; old = {r["id"]: r for r in json.load(open(p))} if os.path.exists(p) else {}
+          for f in glob.glob("tools/voice/report-*.json"):
+              for r in json.load(open(f)): old[r["id"]] = r
+              os.remove(f)
+          need = {j["id"] for j in json.load(open("tools/voice/jobs.json"))}
+          rows = sorted((r for r in old.values() if r["id"] in need and r["e"] > 0), key=lambda r: r["id"])
+          if rows: json.dump(rows, open(p, "w"), ensure_ascii=False, indent=0)
+          elif os.path.exists(p): os.remove(p)
+          PY
+          rm -f tools/voice/jobs.json
+          node tools/audio-jobs.mjs --check || true
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A audio tools/voice
+          git diff --cached --quiet && exit 0
+          git commit -q -m "تسجيلات الصوت: توليدٌ آليّ" -m "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+          Claude-Session: https://claude.ai/code/session_01LXinRGTxr45hESmbxQWj5y"
+          git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME"

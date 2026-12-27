@@ -159,7 +159,8 @@
        "a": [
         "If I had known, I would have come",
         "If I'd known, I would have come",
-        "If I had known I would have come"
+        "If I had known I would have come",
+        "I would have come if I had known"
        ],
        "why": "لا توضع would في شقّ if؛ يُستعمل الماضي التامّ."
       },
@@ -178,7 +179,10 @@
         "richer"
        ],
        "a": "If we had invested earlier we would be richer",
-       "why": "شرطٌ ماضٍ ← نتيجةٌ حاضرة."
+       "why": "شرطٌ ماضٍ ← نتيجةٌ حاضرة.",
+       "alt": [
+        "we would be richer If we had invested earlier"
+       ]
       },
       {
        "t": "dict",
@@ -1004,7 +1008,11 @@
        "a": [
         "The prices in that shop are very high",
         "The prices in that shop are high",
-        "That shop is very expensive"
+        "That shop is very expensive",
+        "{The prices|Prices} in that shop are {very high|high|too high|really high}",
+        "That shop is {very expensive|expensive|too expensive}",
+        "That shop's prices are {very high|high|too high}",
+        "The {things|products|goods} in that shop are very expensive"
        ],
        "why": "السعر مرتفع، والسلعة غالية."
       },
@@ -1203,7 +1211,8 @@
        "t": "gap",
        "q": "<code dir=ltr>If they had diversified, they ___ (be) fine today.</code>",
        "a": [
-        "would be"
+        "would be",
+        "would have been"
        ],
        "why": "مختلط: نتيجةٌ حاضرة."
       },
@@ -1221,7 +1230,8 @@
        "a": [
         "If she had asked, we would have helped",
         "If she'd asked, we would have helped",
-        "If she had asked we would have helped"
+        "If she had asked we would have helped",
+        "We would have helped if she had asked"
        ],
        "why": "لا would في شقّ if."
       },
@@ -1240,7 +1250,9 @@
        "a": [
         "This restaurant's prices are very high",
         "This restaurant is very expensive",
-        "This restaurant's prices are high"
+        "This restaurant's prices are high",
+        "{The prices|Prices} {at|in} this restaurant are {very high|high|too high}",
+        "This restaurant is {expensive|too expensive|really expensive}"
        ],
        "why": "السعر مرتفع لا غالٍ."
       },
@@ -1248,7 +1260,8 @@
        "t": "correct",
        "q": "صحّح: <code dir=ltr>We couldn't afford to the rent last year.</code>",
        "a": [
-        "We couldn't afford the rent last year"
+        "We couldn't afford the rent last year",
+        "Last year we could not afford the rent"
        ],
        "why": "afford متعدٍّ مباشرةً."
       },
@@ -1267,7 +1280,10 @@
         "waited"
        ],
        "a": "Had we known the rate we would have waited",
-       "why": "قلبٌ رسميّ بدل if."
+       "why": "قلبٌ رسميّ بدل if.",
+       "alt": [
+        "we would have waited Had we known the rate"
+       ]
       },
       {
        "t": "order",
@@ -1285,7 +1301,10 @@
         "better"
        ],
        "a": "If I hadn't borrowed so much I would sleep better",
-       "why": "مختلط: نتيجةٌ حاضرة."
+       "why": "مختلط: نتيجةٌ حاضرة.",
+       "alt": [
+        "I would sleep better If I hadn't borrowed so much"
+       ]
       },
       {
        "t": "dict",
@@ -1300,8 +1319,7 @@
        "t": "dict",
        "say": "It wudn-ta madderd anyway",
        "a": [
-        "It wouldn't have mattered anyway",
-        "It wouldnt have mattered anyway"
+        "It wouldn't have mattered anyway"
        ],
        "why": "wouldn't have ينهار كتلةً واحدة."
       },
@@ -1309,8 +1327,7 @@
        "t": "dict",
        "say": "Thats a lodda munny for twenny percent",
        "a": [
-        "That's a lot of money for twenty percent",
-        "Thats a lot of money for twenty percent"
+        "That's a lot of money for twenty percent"
        ],
        "why": "lot of ← لاده، وtwenty ← تويني."
       },

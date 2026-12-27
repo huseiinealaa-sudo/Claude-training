@@ -134,15 +134,15 @@
       },
       {
        "t": "mcq",
-       "q": "Which CANNOT be reduced?",
+       "q": "In which one can you NOT drop the relative pronoun and its verb to make a participle phrase?",
        "opts": [
         "the man who lives next door",
-        "the play that won the prize",
+        "the play that was performed last night",
         "the book that I finished last night",
         "the road that leads to the museum"
        ],
        "a": 2,
-       "why": "الاسم الموصول مفعول، فلا اختصار."
+       "why": "الاختصار إلى <code dir=ltr>living / performed / leading</code> يحتاج أن يكون الموصول فاعلاً. وهنا الفاعل I، فلا يصحّ «the book finishing last night» بهذا المعنى."
       },
       {
        "t": "mcq",
@@ -169,7 +169,12 @@
        "q": "صحّح: <code dir=ltr>Written in 1925, we still read the novel today.</code>",
        "a": [
         "Written in 1925, the novel is still read today",
-        "Written in 1925, the novel is still widely read today"
+        "Written in 1925, the novel is still widely read today",
+        "Written in 1925, the novel is still {widely |}{read|being read|popular} today",
+        "Written in 1925, the novel is still {widely |}read",
+        "The novel, written in 1925, is still {widely |}read today",
+        "The novel was written in 1925 and {is still read|we still read it} today",
+        "Although {it|the novel} was written in 1925, {we still read it|we still read the novel|it is still read} today"
        ],
        "why": "فاعل العبارة يجب أن يكون فاعل الجملة."
       },
@@ -187,7 +192,10 @@
         "remake"
        ],
        "a": "Having seen the original I prefer the remake",
-       "why": "Having + تصريفٌ ثالث لما سبق."
+       "why": "Having + تصريفٌ ثالث لما سبق.",
+       "alt": [
+        "I prefer the remake Having seen the original"
+       ]
       },
       {
        "t": "dict",
@@ -511,11 +519,11 @@
     {
      "type": "note",
      "title": "Before you listen",
-     "html": "Two friends disagree about a film. The language is informal and fast, and it is full of reduced clauses — <code dir=ltr>the bit shot in the car</code>, <code dir=ltr>the guy playing the brother</code>.<span class=n-ar>صديقان يختلفان حول فيلم. اللغة سريعة وغير رسميّة ومليئة بالجمل الموصولة المختصرة.</span>"
+     "html": "Two friends disagree about a film. The language is informal and fast, and it is full of reduced clauses — <code dir=ltr>the scene shot in the car</code>, <code dir=ltr>the guy playing the brother</code>.<span class=n-ar>صديقان يختلفان حول فيلم. اللغة سريعة وغير رسميّة ومليئة بالجمل الموصولة المختصرة.</span>"
     },
     {
      "type": "dialogue",
-     "title": "The Bit Shot in the Car",
+     "title": "The Scene Shot in the Car",
      "titleAr": "المشهد المصوّر في السيّارة",
      "lines": [
       {
@@ -535,7 +543,7 @@
       },
       {
        "sp": "Hind",
-       "en": "Did you watch the bit shot in the car? Nothing is said and everything happens.",
+       "en": "Did you watch the scene shot in the car? Nothing is said and everything happens.",
        "ar": "هل شاهدت المشهد المصوّر في السيّارة؟ لا يُقال شيء ويحدث كلّ شيء."
       },
       {
@@ -613,12 +621,12 @@
       },
       {
        "t": "mcq",
-       "q": "<code dir=ltr>the bit shot in the car</code> is a reduction of",
+       "q": "<code dir=ltr>the scene shot in the car</code> is a reduction of",
        "opts": [
-        "the bit that shot the car",
-        "the bit that was shot in the car",
-        "the bit shooting in the car",
-        "the bit to shoot in the car"
+        "the scene that shot the car",
+        "the scene that was shot in the car",
+        "the scene shooting in the car",
+        "the scene to shoot in the car"
        ],
        "a": 1,
        "why": "مبنيّ للمجهول مختصر."
@@ -679,10 +687,9 @@
      "qs": [
       {
        "t": "dict",
-       "say": "Did ya wotch the bit shot in the car?",
+       "say": "Did ya wotch the scene shot in the car?",
        "a": [
-        "Did you watch the bit shot in the car?",
-        "Did you watch the bit shot in the car"
+        "Did you watch the scene shot in the car?"
        ],
        "why": "did you ← دِيَ، وwatch ← ووتش."
       },
@@ -698,10 +705,9 @@
        "t": "dict",
        "say": "Havin seen it twyce I'd say its better",
        "a": [
-        "Having seen it twice I'd say it's better",
-        "Having seen it twice Id say its better"
+        "Having seen it twice I'd say it's better"
        ],
-       "why": "Having ← هافِن بسقوط g."
+       "why": "Having + التصريف الثالث: بعد أن شاهدته مرّتين. وit ملتصقةٌ بـtwice."
       },
       {
        "t": "dict",
@@ -715,8 +721,7 @@
        "t": "dict",
        "say": "Thats where I land",
        "a": [
-        "That's where I land",
-        "Thats where I land"
+        "That's where I land"
        ],
        "why": "«هذا موقفي» بالعاميّة."
       }
@@ -984,7 +989,8 @@
        "q": "صحّح: <code dir=ltr>The novel talks about exile.</code>",
        "a": [
         "The novel is about exile",
-        "The novel deals with exile"
+        "The novel deals with exile",
+        "The novel {is about|deals with|explores|examines|tackles} exile"
        ],
        "why": "الكتاب «يتناول» ولا «يتحدّث»."
       },
@@ -992,7 +998,8 @@
        "t": "correct",
        "q": "صحّح: <code dir=ltr>I was boring during the second half.</code>",
        "a": [
-        "I was bored during the second half"
+        "I was bored during the second half",
+        "I {was|got|felt} bored during the second half"
        ],
        "why": "bored شعورٌ، وboring صفةُ الشيء."
       },
@@ -1001,7 +1008,8 @@
        "q": "صحّح: <code dir=ltr>It was so much interesting.</code>",
        "a": [
         "It was so interesting",
-        "It was very interesting"
+        "It was very interesting",
+        "It was {so|very|really|extremely|so very} interesting"
        ],
        "why": "so + صفة بلا much."
       },
@@ -1145,15 +1153,15 @@
       },
       {
        "t": "mcq",
-       "q": "Which CANNOT be reduced?",
+       "q": "Which one can NOT become a participle phrase?",
        "opts": [
-        "the artist who painted it",
+        "the artist who works upstairs",
         "the novel that I finished",
         "the road that leads north",
         "the letters that were found"
        ],
        "a": 1,
-       "why": "الموصول مفعول."
+       "why": "الموصول هنا مفعولٌ به والفاعل I، فلا اختصار. أمّا البقيّة: <code dir=ltr>working upstairs / leading north / found</code>."
       },
       {
        "t": "mcq",
@@ -1232,7 +1240,8 @@
        "q": "صحّح: <code dir=ltr>Written in 1925, we still read it.</code>",
        "a": [
         "Written in 1925, it is still read",
-        "Written in 1925, the book is still read"
+        "Written in 1925, the book is still read",
+        "Written in 1925, {it|the book|the novel} is still {widely |}read{ today|}"
        ],
        "why": "خطأ العبارة المعلّقة."
       },
@@ -1241,7 +1250,8 @@
        "q": "صحّح: <code dir=ltr>The film talks about migration.</code>",
        "a": [
         "The film is about migration",
-        "The film deals with migration"
+        "The film deals with migration",
+        "The film {is about|deals with|explores|examines|tackles} migration"
        ],
        "why": "is about / deals with."
       },
@@ -1249,7 +1259,8 @@
        "t": "correct",
        "q": "صحّح: <code dir=ltr>I was boring by the second act.</code>",
        "a": [
-        "I was bored by the second act"
+        "I was bored by the second act",
+        "I {was|got|felt} bored by the second act"
        ],
        "why": "bored للشعور."
       },
@@ -1257,7 +1268,8 @@
        "t": "correct",
        "q": "صحّح: <code dir=ltr>It is an historic novel set in 1890.</code>",
        "a": [
-        "It is a historical novel set in 1890"
+        "It is a historical novel set in 1890",
+        "It is an historical novel set in 1890"
        ],
        "why": "historical للأحداث التاريخيّة."
       },
@@ -1274,7 +1286,10 @@
         "removed"
        ],
        "a": "The mural painted in 1972 was removed",
-       "why": "اختصارٌ لمبنيٍّ للمجهول داخل الجملة."
+       "why": "اختصارٌ لمبنيٍّ للمجهول داخل الجملة.",
+       "alt": [
+        "The painted mural was removed in 1972"
+       ]
       },
       {
        "t": "order",
@@ -1303,8 +1318,7 @@
        "t": "dict",
        "say": "Havin sed that, its worth wotchin",
        "a": [
-        "Having said that, it's worth watching",
-        "Having said that its worth watching"
+        "Having said that, it's worth watching"
        ],
        "why": "Having said that ← ومع ذلك."
       },
@@ -1312,8 +1326,7 @@
        "t": "dict",
        "say": "Its bayst on a true story",
        "a": [
-        "It's based on a true story",
-        "Its based on a true story"
+        "It's based on a true story"
        ],
        "why": "based on ← بايست أون."
       },

@@ -163,8 +163,7 @@
        "q": "صحّح: <code dir=ltr>I'm going to home now.</code>",
        "a": [
         "I'm going home now",
-        "I am going home now",
-        "Im going home now"
+        "I am going home now"
        ],
        "why": "لا حرف جرّ قبل home: نقول go home لا go to home."
       },
@@ -178,7 +177,7 @@
       },
       {
        "t": "gap",
-       "q": "<code dir=ltr>Walk ___ the bridge and turn left.</code>",
+       "q": "<code dir=ltr>Walk ___ the bridge to the other side of the river.</code>",
        "a": [
         "across",
         "over"
@@ -191,7 +190,7 @@
        "a": [
         "I have a lot of information",
         "I have much information",
-        "I have a lot of information."
+        "I have {got |}{a lot of|lots of|much|some|plenty of|a great deal of} information"
        ],
        "why": "information غير معدودة ولا تُجمع."
       },
@@ -200,8 +199,7 @@
        "q": "صحّح: <code dir=ltr>He is going to home.</code>",
        "a": [
         "He is going home",
-        "He's going home",
-        "He is going home."
+        "He's going home"
        ],
        "why": "لا to قبل home."
       },
@@ -209,8 +207,7 @@
        "t": "correct",
        "q": "صحّح: <code dir=ltr>We stayed in the bus for two hours.</code>",
        "a": [
-        "We stayed on the bus for two hours",
-        "We stayed on the bus for two hours."
+        "We stayed on the bus for two hours"
        ],
        "why": "الحافلة يُمشى فيها ← on."
       },
@@ -227,7 +224,10 @@
         "bank"
        ],
        "a": "Go along this road past the bank",
-       "why": "بمحاذاة ثمّ تجاوُز."
+       "why": "بمحاذاة ثمّ تجاوُز.",
+       "alt": [
+        "Go past the bank along this road"
+       ]
       }
      ]
     }
@@ -543,7 +543,7 @@
     {
      "type": "note",
      "title": "ترتيب الاستماع",
-     "html": "<b>١.</b> ١٫٠× دون نصّ. <b>٢.</b> ٠٫٧× مع النصّ. <b>٣.</b> محاكاة. <b>٤.</b> ١٫٣×.<br><br>ركّز على حروف الجرّ المختلسة — ستكاد لا تسمعها."
+     "html": "<b>١.</b> استمع مرّةً والنصّ مخفيّ، والتقط الفكرة العامّة.<br><b>٢.</b> أظهر النصّ واسمعه ثانيةً بالسرعة نفسها.<br><b>٣.</b> «ترديد»: كرّر خلف كلّ سطر.<br><b>٤.</b> ارفع السرعة درجةً واسمعه مرّةً أخيرة.<br><br>ركّز على حروف الجرّ المختلسة — ستكاد لا تسمعها."
     },
     {
      "type": "dialogue",
@@ -709,21 +709,19 @@
       },
       {
        "t": "dict",
-       "say": "Thas flight's bin delayed",
+       "say": "That flight's bin delayed",
        "a": [
         "That flight's been delayed",
-        "That flight has been delayed",
-        "thats flight been delayed"
+        "That flight has been delayed"
        ],
-       "why": "that's تفقد t، وbeen → «بِن»."
+       "why": "flight's هنا اختصار flight has، وbeen → «بِن»."
       },
       {
        "t": "dict",
        "say": "You'd hafta change terminals",
        "a": [
         "You'd have to change terminals",
-        "You would have to change terminals",
-        "youd have to change terminals"
+        "You would have to change terminals"
        ],
        "why": "have to → hafta."
       },
@@ -731,8 +729,7 @@
        "t": "dict",
        "say": "Izzere anythin earlier?",
        "a": [
-        "Is there anything earlier?",
-        "is there anything earlier"
+        "Is there anything earlier?"
        ],
        "why": "<code dir=ltr>Is there</code> تلتصق، وسقطت g."
       }
@@ -962,7 +959,7 @@
        "a": [
         "I have three bags",
         "I have three pieces of luggage",
-        "I have three bags."
+        "I have {got |}three {bags|suitcases|pieces of luggage|items of luggage|pieces of baggage}"
        ],
        "why": "luggage غير معدودة."
       },
@@ -971,8 +968,9 @@
        "q": "صحّح: <code dir=ltr>How much time to arrive?</code>",
        "a": [
         "How long does it take?",
-        "How long does it take",
-        "how long does it take"
+        "How long does {it|the journey|the trip} take{ to arrive| to get there|}",
+        "How long will {it|the journey|the trip} take{ to arrive| to get there|}",
+        "How much time does it take{ to arrive| to get there|}"
        ],
        "why": "الصيغة الطبيعيّة للسؤال عن المدّة."
       },
@@ -1225,7 +1223,8 @@
        "t": "correct",
        "q": "صحّح: <code dir=ltr>We arrived to the airport at six.</code>",
        "a": [
-        "We arrived at the airport at six"
+        "We arrived at the airport at six",
+        "We {got to|reached} the airport at six"
        ],
        "why": "arrive at لمكانٍ محدّد، وarrive in لمدينةٍ أو بلد — ولا تُستعمل arrive to أبداً."
       },
@@ -1235,7 +1234,8 @@
        "a": [
         "I need some advice",
         "I need advice",
-        "I need a piece of advice"
+        "I need a piece of advice",
+        "I need {some|a bit of|a piece of|a little} advice"
        ],
        "why": "advice غير معدودة."
       },
@@ -1243,8 +1243,7 @@
        "t": "correct",
        "q": "صحّح: <code dir=ltr>We were in the train for six hours.</code>",
        "a": [
-        "We were on the train for six hours",
-        "We were on the train for six hours."
+        "We were on the train for six hours"
        ],
        "why": "القطار يُمشى فيه ← on."
       },
@@ -1253,8 +1252,9 @@
        "q": "صحّح: <code dir=ltr>How much time to arrive?</code>",
        "a": [
         "How long does it take?",
-        "How long does it take",
-        "how long does it take"
+        "How long does {it|the journey|the trip} take{ to arrive| to get there|}",
+        "How long will {it|the journey|the trip} take{ to arrive| to get there|}",
+        "How much time does it take{ to arrive| to get there|}"
        ],
        "why": "الصيغة الطبيعيّة."
       },
@@ -1290,8 +1290,7 @@
        "t": "dict",
        "say": "How d'I ged ta the airport?",
        "a": [
-        "How do I get to the airport?",
-        "how do i get to the airport"
+        "How do I get to the airport?"
        ],
        "why": "do I تلتصق، وget to بـ d مرتدّة."
       },
@@ -1300,8 +1299,7 @@
        "say": "There's a lodda traffic today",
        "a": [
         "There's a lot of traffic today",
-        "There is a lot of traffic today",
-        "theres a lot of traffic today"
+        "There is a lot of traffic today"
        ],
        "why": "a lot of → «أ لودَ»."
       },

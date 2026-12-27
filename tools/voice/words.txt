@@ -1,0 +1,55 @@
+# نطق كلماتٍ بعينها حين يخطئها المحلّل (الجناس الخطّيّ خصوصاً)
+#   كلمة = بديل          كلمةٌ مفردة (عند اللمس أو في المفردات)
+#   كلمة (نوعها) = بديل  المفردة بنوعها المذكور في الدرس
+#   = نصّ الخانة = بديل   خانةٌ كاملة في كتل النطق
+#   ~ جزء من جملة = بديله
+= read (past) = /ɹˈɛd/
+= Linking C→V = Linking C to V
+= Dropped final T/D = Dropped final T or D
+= lives · runs · reads = /lˈɪvz/, runs, reads
+live = /lˈɪv/
+progress = /pɹˈɑɡɹəs/
+advocate = /ˈædvəkət/
+aggregate = /ˈæɡɹəɡət/
+deliberate = /dəlˈɪbəɹət/
+use = /jˈuz/
+mit = MIT
+ai = AI
+get used to = get /jˈust/ to
+delegate (verb) = /dˈɛləɡˌAt/
+offset (verb / noun) = /ˈɔfsˌɛt/
+report (verb) = /ɹəpˈɔɹt/
+karim = /kəɹˈim/
+nour = /nˈʊɹ/
+sara = /sˈɑɹə/
+~ Karim = /kəɹˈim/
+~ Nour = /nˈʊɹ/
+~ Sara = /sˈɑɹə/
+~ Dear Ms Haddad = Dear /mˈɪz/ /hədˈæd/
+~ 8:15 = 8 15
+~ Poorer = /pˈʊɹəɹ/
+~ enquiries = /ɪnkwˈIəɹiz/
+~ are used to being = are /jˈust/ to being
+~ got used to = got /jˈust/ to
+~ I read to wind = I /ɹˈid/ to wind
+~ I read it as = I /ɹˈid/ it as
+~ The more I read = The more I /ɹˈid/
+rami = /ɹˈɑmi/
+~ Hi Rami = Hi /ɹˈɑmi/
+~ slide, Rami = slide, /ɹˈɑmi/
+reyes = /ɹˈAəs/
+anna = /ˈænə/
+~ Anna Reyes = /ˈænə/ /ɹˈAəs/
+barry = /bˈæɹi/
+~ Barry = /bˈæɹi/
+~ antibacterial = /ˌæntibæktˈɪɹiəl/
+~ bailed = /bˈAld/
+catch = /kˈæʧ/
+~ The catch is = The /kˈæʧ/ is
+~ catches most = /kˈæʧᵻz/ most
+~ stay where I am for = stay where I /ˈæm/ for
+= watches · uses · finishes = watches, /jˈuzᵻz/, finishes
+= What's the catch? = What's the /kˈæʧ/ ?
+than = /ðˈæn/
+an = /ˈæn/
+its = /ˈɪts/

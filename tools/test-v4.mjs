@@ -1,14 +1,10 @@
 /* اختبار النسخة ٤: المظاهر · النقل بين الأجهزة (AirDrop) · الدمج
    الدمج هو الأخطر هنا: خطأٌ فيه يمحو تقدّماً حقيقيّاً. فنحاكي جهازين
    درسا كلٌّ على حدة، وندمج في الاتّجاهين ومرّتين، ونتحقّق ألّا يضيع شيء. */
-import { chromium, devices } from '/opt/node22/lib/node_modules/playwright/index.mjs';
+import { chromium, devices, U, day } from './lib.mjs';
 import fs from 'fs';
-const BASE = process.env.BASE || 'http://127.0.0.1:8099';
-const U = `${BASE}/English-A2-to-B2.html`;
 const ok = [], bad = []; const ck = (c, m) => (c ? ok : bad).push(m);
 const errs = [];
-const DAY = 864e5;
-const day = n => new Date(Date.now() - n * DAY).toISOString().slice(0, 10);
 
 async function open(state, opts = {}) {
   const b = await chromium.launch();
@@ -54,24 +50,34 @@ const bg = p => p.evaluate(() => getComputedStyle(document.body).backgroundColor
   await p.emulateMedia({ colorScheme: 'light' }); await p.waitForTimeout(200);
   ck(await theme(p) === 'calm', 'الاختيار اليدويّ لا يتبدّل مع مظهر الجهاز');
   await p.locator('.th-opt[data-theme=classic]').click(); await p.waitForTimeout(300);
-  ck(await theme(p) === null && await bg(p) === 'rgb(30, 40, 72)', '«الكلاسيكيّ» يعيد البنفسجيّ الأوّل كما كان');
+  ck(await theme(p) === null && await p.evaluate(() => getComputedStyle(document.documentElement).backgroundColor) === 'rgb(31, 39, 71)', '«الكلاسيكيّ» يبقي البنفسجيّ الأوّل');
   await p.locator('.th-opt[data-theme=light]').click(); await p.waitForTimeout(200);
   await p.reload({ waitUntil: 'domcontentloaded' });
   ck(await theme(p) === 'light', 'الاختيار يبقى بعد إعادة الفتح');
   await p.waitForTimeout(800);
 
-  /* الوضوح: تباين النصوص في المظهر الفاتح (WCAG ≥ ٤٫٥ للنصّ العاديّ) */
-  const cr = await p.evaluate(() => {
-    const rgb = c => { const m = c.match(/\d+(\.\d+)?/g).map(Number); return m.slice(0, 3); };
-    const L = c => { const v = rgb(c).map(x => { x /= 255; return x <= .03928 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4; }); return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]; };
-    const ratio = (a, b) => { const x = L(a), y = L(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
-    const cs = getComputedStyle(document.documentElement);
-    const v = n => { const d = document.createElement('i'); d.style.color = cs.getPropertyValue(n); document.body.appendChild(d); const c = getComputedStyle(d).color; d.remove(); return c; };
-    const W = 'rgb(255, 255, 255)', P = 'rgb(247, 244, 238)';
-    return Object.fromEntries(['--text', '--muted', '--dim', '--accent', '--emerald', '--rose', '--amber', '--violet'].map(n => [n, +Math.min(ratio(v(n), W), ratio(v(n), P)).toFixed(2)]));
-  });
-  const low = Object.entries(cr).filter(([, r]) => r < 4.5);
-  ck(!low.length, 'كلّ ألوان النصّ في الورقيّ تباينها ≥ ٤٫٥: ' + Object.entries(cr).map(([k, r]) => k.slice(2) + ' ' + r).join(' · '));
+  /* الوضوح: تباين كلّ لون نصٍّ على كلّ خلفيّةٍ يقع عليها (WCAG ≥ ٤٫٥)، في المظاهر الثلاثة */
+  for (const th of ['light', 'calm', 'classic']) {
+    await p.locator(`.th-opt[data-theme=${th}]`).click(); await p.waitForTimeout(200);
+    const cr = await p.evaluate(() => {
+      const cs = getComputedStyle(document.documentElement);
+      const rgba = n => { const d = document.createElement('i'); d.style.color = cs.getPropertyValue(n).trim(); document.body.appendChild(d); const m = getComputedStyle(d).color.match(/[\d.]+/g).map(Number); d.remove(); return m.length < 4 ? [...m.slice(0, 3), 1] : m; };
+      const over = (f, b) => f.slice(0, 3).map((x, i) => x * f[3] + b[i] * (1 - f[3]));
+      const L = v => { const c = v.map(x => { x /= 255; return x <= .03928 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4; }); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
+      const ratio = (a, b) => { const x = L(a), y = L(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+      const bg = rgba('--bg').slice(0, 3), bg2 = rgba('--bg-2').slice(0, 3), sheet = over(rgba('--sheet'), bg), sheet2 = over(rgba('--sheet'), bg2), out = {};
+      const put = (name, f, grounds) => { out[name] = +Math.min(...grounds.map(g => ratio(over(rgba(f), g), g))).toFixed(2); };
+      ['--ink', '--muted', '--dim', '--act', '--brass', '--leaf', '--rose', '--fem', '--masc'].forEach(n => put(n.slice(2), n, [bg, bg2, sheet, sheet2]));
+      ['act', 'brass', 'leaf', 'rose'].forEach(n => put(n + ' على لونه', '--' + n, [bg, sheet].map(g => over(rgba('--' + n + '-bg'), g))));
+      put('ink على act-bg', '--ink', [over(rgba('--act-bg'), sheet)]);
+      put('نصّ الزرّ', '--on-act', [rgba('--act').slice(0, 3)]);
+      put('نصّ «تابع»', '--cont-ink', [rgba('--cont').slice(0, 3)]);
+      return out;
+    });
+    const low = Object.entries(cr).filter(([, r]) => r < 4.5);
+    ck(!low.length, `تباين نصوص «${th}» كلّها ≥ ٤٫٥، وأدناها ${Math.min(...Object.values(cr))}` + (low.length ? ' ✘ ' + low.map(([k, r]) => k + ' ' + r).join(' · ') : ''));
+  }
+  await p.locator('.th-opt[data-theme=light]').click(); await p.waitForTimeout(200);
 
   /* شريط الحالة: نصّ iOS فيه أبيض دائماً — المنطقة الآمنة العليا داكنة في الورقيّ */
   const barBg = await p.evaluate(() => getComputedStyle(document.querySelector('.bar')).backgroundImage);
@@ -189,7 +195,7 @@ const bg = p => p.evaluate(() => getComputedStyle(document.body).backgroundColor
   await B.p.locator('.xfer-file').setInputFiles('/tmp/__progress.json');
   await B.p.waitForTimeout(700);
   const toastT = await B.p.locator('.toast').last().innerText().catch(() => '');
-  ck(/دُمج تقدّمك/.test(toastT) && /٢ درساً/.test(toastT), 'الدمج يخبرك بما أُضيف: ' + toastT);
+  ck(/دُمج تقدّمك/.test(toastT) && /درسان/.test(toastT), 'الدمج يخبرك بما أُضيف: ' + toastT);
   let st = await state(B.p);
   ck(Object.keys(st.done).length === 3, 'الآيفون صار يعرف دروس الجهازين (٣)');
   ck(st.srs['unit-01/v/routine'].seen === 4, 'وبطاقة المراجعة أخذت تاريخ الآيباد الأطول');

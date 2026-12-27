@@ -160,7 +160,9 @@
        "t": "gap",
        "q": "<code dir=ltr>These systems ___ to fail silently.</code>",
        "a": [
-        "tend"
+        "tend",
+        "seem",
+        "appear"
        ],
        "why": "tend to ← يميل إلى."
       },
@@ -170,7 +172,8 @@
        "a": [
         "This study suggests that AI may replace some jobs",
         "This study indicates that AI is likely to replace some jobs",
-        "This study suggests that AI could replace many jobs"
+        "This study suggests that AI could replace many jobs",
+        "This {study|research} {suggests|indicates|implies} {that |}AI {may|might|could|will|will probably|is likely to|can} replace {some|many|most|certain|a number of|a lot of} jobs"
        ],
        "why": "استبدال prove وall بتحوّطٍ مناسب."
       },
@@ -683,8 +686,7 @@
        "t": "dict",
        "say": "I wudn put it thad way",
        "a": [
-        "I wouldn't put it that way",
-        "I wouldnt put it that way"
+        "I wouldn't put it that way"
        ],
        "why": "wouldn't ← وودن، وthat way بالربط."
       },
@@ -700,8 +702,7 @@
        "t": "dict",
        "say": "Thats a diffrent claym",
        "a": [
-        "That's a different claim",
-        "Thats a different claim"
+        "That's a different claim"
        ],
        "why": "different ← ديفرنت بثلاثة مقاطع."
       },
@@ -986,7 +987,8 @@
        "a": [
         "There is a lot of evidence for this",
         "There is considerable evidence for this",
-        "There is much evidence for this"
+        "There is much evidence for this",
+        "There is {a lot of|considerable|much|plenty of|a great deal of|lots of|strong|ample|some|good|substantial|} evidence for this"
        ],
        "why": "evidence غير معدود."
       },
@@ -995,7 +997,8 @@
        "q": "صحّح: <code dir=ltr>Recent researches show a decline.</code>",
        "a": [
         "Recent research shows a decline",
-        "Recent studies show a decline"
+        "Recent studies show a decline",
+        "{Recent|New} {research shows|research suggests|research indicates|studies show|studies suggest|studies indicate|research has shown|studies have shown} a decline"
        ],
        "why": "research غير معدود؛ أو استعمل studies."
       },
@@ -1005,7 +1008,9 @@
        "a": [
         "Nowadays, most people use these tools",
         "These days, most people use these tools",
-        "Nowadays, many people use these tools"
+        "Nowadays, many people use these tools",
+        "{Nowadays|These days|Today}, {everyone|everybody} uses these tools",
+        "{Nowadays|These days|Today}, {most people|many people|almost everyone|nearly everyone|a lot of people} {use|uses} these tools"
        ],
        "why": "nowadays بلا in، وتجنّب everyone المطلقة."
       },
@@ -1039,7 +1044,10 @@
        "a": [
         "suggest",
         "indicate",
-        "show"
+        "show",
+        "imply",
+        "seem to suggest",
+        "hint"
        ],
        "why": "أفعال تحوّط بدل prove."
       }
@@ -1216,7 +1224,10 @@
        "a": [
         "suggest",
         "indicate",
-        "show"
+        "show",
+        "imply",
+        "seem to suggest",
+        "hint"
        ],
        "why": "فعل تحوّط."
       },
@@ -1224,7 +1235,10 @@
        "t": "gap",
        "q": "<code dir=ltr>It remains ___ whether the gain persists.</code>",
        "a": [
-        "unclear"
+        "unclear",
+        "uncertain",
+        "unknown",
+        "to be seen"
        ],
        "why": "صيغةٌ ثابتة للمسألة غير المحسومة."
       },
@@ -1232,7 +1246,9 @@
        "t": "gap",
        "q": "<code dir=ltr>These models ___ to overstate their confidence.</code>",
        "a": [
-        "tend"
+        "tend",
+        "seem",
+        "appear"
        ],
        "why": "tend to."
       },
@@ -1242,7 +1258,8 @@
        "a": [
         "There is a lot of evidence for the claim",
         "There is considerable evidence for the claim",
-        "There is much evidence for the claim"
+        "There is much evidence for the claim",
+        "There is {a lot of|considerable|much|plenty of|a great deal of|lots of|strong|ample|some|good|substantial|} evidence for the claim"
        ],
        "why": "evidence غير معدود."
       },
@@ -1252,7 +1269,8 @@
        "a": [
         "Recent research suggests this",
         "Recent studies suggest this",
-        "Recent studies indicate this"
+        "Recent studies indicate this",
+        "Recent {research suggests|research indicates|research shows|research supports|research proves|studies suggest|studies indicate|studies show|studies support|studies prove} this"
        ],
        "why": "research غير معدود، وprove مبالغة."
       },
@@ -1262,7 +1280,8 @@
        "a": [
         "Nowadays, most companies use AI",
         "These days, many companies use AI",
-        "Nowadays, many companies use AI"
+        "Nowadays, many companies use AI",
+        "{Nowadays|These days|Today}, {most|many|all|almost all|nearly all|a lot of} companies use AI"
        ],
        "why": "nowadays بلا in، وتجنّب all."
       },
@@ -1270,7 +1289,8 @@
        "t": "correct",
        "q": "صحّح: <code dir=ltr>It is depend on the training data.</code>",
        "a": [
-        "It depends on the training data"
+        "It depends on the training data",
+        "It depends on {the|its} training data"
        ],
        "why": "depend فعلٌ تامّ."
       },
@@ -1328,8 +1348,7 @@
        "t": "dict",
        "say": "I'd be spekyuh-laydin but my sens iz",
        "a": [
-        "I'd be speculating but my sense is",
-        "Id be speculating but my sense is"
+        "I'd be speculating but my sense is"
        ],
        "why": "speculating ← flap T، وsense is بالربط."
       },

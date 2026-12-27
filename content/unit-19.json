@@ -169,7 +169,8 @@
        "t": "correct",
        "q": "صحّح: <code dir=ltr>I had reviewed the report by the auditor.</code>",
        "a": [
-        "I had the report reviewed by the auditor"
+        "I had the report reviewed by the auditor",
+        "I {had|got} the report reviewed by the auditor"
        ],
        "why": "المفعول يسبق التصريف الثالث في البناء السببيّ."
       },
@@ -186,14 +187,16 @@
         "week"
        ],
        "a": "We're having the system upgraded next week",
-       "why": "مستمرّ + بناءٌ سببيّ."
+       "why": "مستمرّ + بناءٌ سببيّ.",
+       "alt": [
+        "next week We're having the system upgraded"
+       ]
       },
       {
        "t": "dict",
        "say": "I'll havit lukt-at t'marrow",
        "a": [
-        "I'll have it looked at tomorrow",
-        "Ill have it looked at tomorrow"
+        "I'll have it looked at tomorrow"
        ],
        "why": "have it ← هافِت، وlooked at بالربط."
       }
@@ -689,8 +692,7 @@
        "t": "dict",
        "say": "We couldn geddem ta sign off",
        "a": [
-        "We couldn't get them to sign off",
-        "We couldnt get them to sign off"
+        "We couldn't get them to sign off"
        ],
        "why": "get them ← جيدِم، وto ← تَ."
       },
@@ -707,8 +709,7 @@
        "t": "dict",
        "say": "Wut d'ya need ta gedit dun on time?",
        "a": [
-        "What do you need to get it done on time?",
-        "What do you need to get it done on time"
+        "What do you need to get it done on time?"
        ],
        "why": "do you ← دْيَ، وget it ← جيدِت."
       },
@@ -989,7 +990,11 @@
        "q": "صحّح: <code dir=ltr>Kindly revert back to me by Friday.</code>",
        "a": [
         "Please get back to me by Friday",
-        "Could you get back to me by Friday"
+        "Could you get back to me by Friday",
+        "{Please|Kindly} {get back|reply|respond} to me by Friday",
+        "{Please|Kindly} {reply|respond|let me know} by Friday",
+        "{Could|Can|Would} you {please |}{get back|reply|respond} to me by Friday",
+        "{Could|Can|Would} you {please |}{reply|respond|let me know} by Friday"
        ],
        "why": "صيغةٌ طبيعيّة في الإنجليزيّة المهنيّة."
       },
@@ -997,7 +1002,8 @@
        "t": "correct",
        "q": "صحّح: <code dir=ltr>I am agree with your plan.</code>",
        "a": [
-        "I agree with your plan"
+        "I agree with your plan",
+        "I {agree|completely agree|totally agree} with your plan"
        ],
        "why": "agree فعلٌ تامّ لا صفة."
       },
@@ -1006,7 +1012,7 @@
        "q": "صحّح: <code dir=ltr>Can you explain me the process?</code>",
        "a": [
         "Can you explain the process to me?",
-        "Can you explain the process to me"
+        "{Can|Could|Would} you {please |}explain the process to me"
        ],
        "why": "explain something to someone."
       },
@@ -1038,7 +1044,11 @@
        "t": "gap",
        "q": "<code dir=ltr>My ___ would be that we'd miss the milestone.</code>",
        "a": [
-        "concern"
+        "concern",
+        "worry",
+        "fear",
+        "only concern",
+        "main concern"
        ],
        "why": "صيغة إبداء قلقٍ دون رفض."
       }
@@ -1237,7 +1247,8 @@
        "t": "correct",
        "q": "صحّح: <code dir=ltr>I had translated the contract by a specialist.</code>",
        "a": [
-        "I had the contract translated by a specialist"
+        "I had the contract translated by a specialist",
+        "I {had|got} the contract translated by a specialist"
        ],
        "why": "المفعول قبل التصريف الثالث."
       },
@@ -1246,7 +1257,11 @@
        "q": "صحّح: <code dir=ltr>Kindly revert back to me tomorrow.</code>",
        "a": [
         "Please get back to me tomorrow",
-        "Could you get back to me tomorrow"
+        "Could you get back to me tomorrow",
+        "{Please|Kindly} {get back|reply|respond} to me tomorrow",
+        "{Please|Kindly} {reply|respond|let me know} tomorrow",
+        "{Could|Can|Would} you {please |}{get back|reply|respond} to me tomorrow",
+        "{Could|Can|Would} you {please |}{reply|respond|let me know} tomorrow"
        ],
        "why": "«revert back» ليست إنجليزيّةً طبيعيّة."
       },
@@ -1262,7 +1277,9 @@
        "t": "correct",
        "q": "صحّح: <code dir=ltr>Please explain me the bottleneck.</code>",
        "a": [
-        "Please explain the bottleneck to me"
+        "Please explain the bottleneck to me",
+        "{Could|Can} you {please |}explain the bottleneck to me",
+        "Explain the bottleneck to me please"
        ],
        "why": "explain … to someone."
       },
@@ -1279,7 +1296,10 @@
         "March"
        ],
        "a": "We're having the office redesigned in March",
-       "why": "بناءٌ سببيّ في المستمرّ."
+       "why": "بناءٌ سببيّ في المستمرّ.",
+       "alt": [
+        "in March We're having the office redesigned"
+       ]
       },
       {
        "t": "order",
@@ -1301,8 +1321,7 @@
        "t": "dict",
        "say": "Lets gedit sordid this week",
        "a": [
-        "Let's get it sorted this week",
-        "Lets get it sorted this week"
+        "Let's get it sorted this week"
        ],
        "why": "get it ← جيدِت، وsorted ← flap T."
       },
@@ -1310,8 +1329,7 @@
        "t": "dict",
        "say": "I'll havit lukt-at befor noon",
        "a": [
-        "I'll have it looked at before noon",
-        "Ill have it looked at before noon"
+        "I'll have it looked at before noon"
        ],
        "why": "have it ← هافِت بالربط."
       },

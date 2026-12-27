@@ -46,8 +46,8 @@
        "ar": "أستيقظ في السادسة كلّ صباح."
       },
       {
-       "en": "Shh — the baby <b>is sleeping</b>.",
-       "ar": "اهدأ — الطفل نائم الآن."
+       "en": "Quiet! The baby <b>is sleeping</b>.",
+       "ar": "هدوءاً! الطفل نائم الآن."
       },
       {
        "en": "She <b>works</b> as a nurse.",
@@ -142,8 +142,7 @@
        "q": "أكمل: <code dir=ltr>Look! It ___ (rain) outside.</code>",
        "a": [
         "is raining",
-        "'s raining",
-        "is raining."
+        "'s raining"
        ],
        "why": "Look! تدلّ على اللحظة الحاضرة ← مستمرّ."
       },
@@ -152,7 +151,7 @@
        "q": "صحّح الخطأ: <code dir=ltr>I am wanting a new phone.</code>",
        "a": [
         "I want a new phone",
-        "I want a new phone."
+        "I would like a new phone"
        ],
        "why": "<code dir=ltr>want</code> فعل حالة ← بسيط."
       },
@@ -161,7 +160,7 @@
        "q": "صحّح الخطأ: <code dir=ltr>He work in a hospital.</code>",
        "a": [
         "He works in a hospital",
-        "He works in a hospital."
+        "He is working in a hospital"
        ],
        "why": "المفرد الغائب يأخذ s في المضارع البسيط."
       },
@@ -205,21 +204,20 @@
       },
       {
        "t": "correct",
-       "q": "صحّح: <code dir=ltr>I am working here since 2020.</code>",
+       "q": "صحّح: <code dir=ltr>I am usually starting work at nine.</code>",
        "a": [
-        "I work here",
-        "I have worked here since 2020",
-        "I work here."
+        "I usually start work at nine",
+        "Usually I start work at nine",
+        "I usually start work at 9"
        ],
-       "why": "الوظيفة الدائمة ← بسيط. (وسنتعلّم صيغة since في وحدةٍ لاحقة.)"
+       "why": "العادة المتكرّرة ← مضارع بسيط، وusually قبل الفعل."
       },
       {
        "t": "gap",
        "q": "أكمل: <code dir=ltr>They ___ (not / watch) TV at the moment.</code>",
        "a": [
         "are not watching",
-        "aren't watching",
-        "are not watching."
+        "aren't watching"
        ],
        "why": "at the moment ← مستمرّ منفيّ."
       }
@@ -236,7 +234,7 @@
     {
      "type": "note",
      "title": "كيف تعمل هذه الكلمات؟",
-     "html": "كلّ كلمة تضغط عليها «أعرفها» تدخل <b>نظام التكرار المتباعد</b>: يعيدها عليك التطبيق بعد يوم، ثمّ ٣ أيّام، ثمّ أسبوع، ثمّ أسبوعين… فإن أخطأتَ عادت من البداية.<br><br>هذا ما يحوّل الحفظ المؤقّت إلى <b>ذاكرة دائمة</b> — ولا تحتاج أن تقرّر متى تراجع، فالتطبيق يقرّر عنك."
+     "html": "كلّ كلمةٍ في هذا الدرس تدخل <b>نظام التكرار المتباعد</b> من تلقاء نفسها: يعيدها عليك التطبيق بعد يوم، ثمّ ٣ أيّام، ثمّ أسبوع، ثمّ أسبوعين… فإن أخطأتَ عادت من البداية.<br><br>هذا ما يحوّل الحفظ المؤقّت إلى <b>ذاكرة دائمة</b> — ولا تحتاج أن تقرّر متى تراجع، فالتطبيق يقرّر عنك."
     },
     {
      "type": "vocab",
@@ -537,12 +535,12 @@
    "n": 3,
    "type": "listening",
    "title": "استماع: أوّل يوم في العمل",
-   "subtitle": "حوار بالسرعة الطبيعيّة + إملاء",
+   "subtitle": "حوارٌ بثلاث سرعات + إملاء",
    "blocks": [
     {
      "type": "note",
      "title": "كيف تستفيد من هذا الحوار؟",
-     "html": "اتبع هذا الترتيب بالضبط — إنّه أفضل ما توصّل إليه تعليم الاستماع:<br><br><b>١.</b> اسمعه مرّةً بسرعة ١٫٠× <u>دون قراءة النصّ</u>، وحاول التقاط الفكرة العامّة فقط.<br><b>٢.</b> اسمعه ببطء ٠٫٧× مع النصّ أمامك.<br><b>٣.</b> اضغط 🎙️ وردّد خلف كلّ سطر (المحاكاة).<br><b>٤.</b> اسمعه أخيراً بسرعة ١٫٣× — ستُدهشك سهولته."
+     "html": "اتبع هذا الترتيب بالضبط، فهو أفضل ما توصّل إليه تعليم الاستماع:<br><br><b>١.</b> استمع مرّةً والنصّ مخفيّ، والتقط الفكرة العامّة.<br><b>٢.</b> أظهر النصّ واسمعه ثانيةً بالسرعة نفسها.<br><b>٣.</b> «ترديد»: كرّر خلف كلّ سطر.<br><b>٤.</b> ارفع السرعة درجةً واسمعه مرّةً أخيرة."
     },
     {
      "type": "dialogue",
@@ -695,8 +693,7 @@
        "t": "dict",
        "say": "Whatcha workin on this mornin?",
        "a": [
-        "What are you working on this morning?",
-        "what are you working on this morning"
+        "What are you working on this morning?"
        ],
        "why": "<code dir=ltr>what are you</code> → «واتشا» — إدغام ووصل."
       },
@@ -705,8 +702,7 @@
        "say": "I'm jus seddin up my compuder",
        "a": [
         "I'm just setting up my computer",
-        "I am just setting up my computer",
-        "im just setting up my computer"
+        "I am just setting up my computer"
        ],
        "why": "سقطت t من just، وتحوّلت t إلى d في setting و computer."
       },
@@ -714,8 +710,7 @@
        "t": "dict",
        "say": "D'ya usually ged in this early?",
        "a": [
-        "Do you usually get in this early?",
-        "do you usually get in this early"
+        "Do you usually get in this early?"
        ],
        "why": "<code dir=ltr>do you</code> → «ديَ» · <code dir=ltr>get in</code> → «غِدِن»."
       },
@@ -724,8 +719,7 @@
        "say": "You'll ged the hang of it",
        "a": [
         "You'll get the hang of it",
-        "You will get the hang of it",
-        "youll get the hang of it"
+        "You will get the hang of it"
        ],
        "why": "تعبيرٌ كامل تعلّمتَه اليوم في المفردات."
       }
@@ -986,8 +980,7 @@
         "I'm 30",
         "I am 30",
         "I'm 30 years old",
-        "I am 30 years old",
-        "I'm 30."
+        "I am 30 years old"
        ],
        "why": "الإنجليزية تستعمل be مع العمر لا have ولا age is."
       },
@@ -1152,8 +1145,7 @@
        "q": "<code dir=ltr>He ___ (not / like) coffee.</code>",
        "a": [
         "does not like",
-        "doesn't like",
-        "does not like."
+        "doesn't like"
        ],
        "why": "نفي البسيط للمفرد الغائب: doesn't + مصدر."
       },
@@ -1162,8 +1154,7 @@
        "q": "<code dir=ltr>They ___ (watch) a film right now.</code>",
        "a": [
         "are watching",
-        "'re watching",
-        "are watching."
+        "'re watching"
        ],
        "why": "right now ← مستمرّ."
       },
@@ -1179,8 +1170,7 @@
        "t": "correct",
        "q": "صحّح: <code dir=ltr>I am knowing him well.</code>",
        "a": [
-        "I know him well",
-        "I know him well."
+        "I know him well"
        ],
        "why": "know فعل حالة."
       },
@@ -1188,9 +1178,7 @@
        "t": "correct",
        "q": "صحّح: <code dir=ltr>Does she works here?</code>",
        "a": [
-        "Does she work here?",
-        "Does she work here",
-        "does she work here"
+        "Does she work here?"
        ],
        "why": "بعد does يأتي الفعل مجرّداً بلا s."
       },
@@ -1199,8 +1187,7 @@
        "q": "صحّح: <code dir=ltr>What is your work?</code>",
        "a": [
         "What do you do?",
-        "What do you do",
-        "what do you do"
+        "What {is your job|do you do for a living|do you do for work}"
        ],
        "why": "ترجمة حرفيّة؛ الصيغة الطبيعيّة What do you do?"
       },
@@ -1216,7 +1203,10 @@
         "seven"
        ],
        "a": "I usually get up at seven",
-       "why": "ظرف التكرار يسبق الفعل الأصليّ."
+       "why": "ظرف التكرار يسبق الفعل الأصليّ.",
+       "alt": [
+        "usually I get up at seven"
+       ]
       },
       {
        "t": "order",
@@ -1271,8 +1261,7 @@
        "t": "dict",
        "say": "Whaddya do fer a livin?",
        "a": [
-        "What do you do for a living?",
-        "what do you do for a living"
+        "What do you do for a living?"
        ],
        "why": "<code dir=ltr>what do you</code> → «وادّيَ» · <code dir=ltr>for a</code> → «فَرَ»."
       },
@@ -1281,8 +1270,7 @@
        "say": "I'm jus gettin sedd up",
        "a": [
         "I'm just getting set up",
-        "I am just getting set up",
-        "im just getting set up"
+        "I am just getting set up"
        ],
        "why": "سقوط t من just وتحوّل t إلى d في set up."
       },

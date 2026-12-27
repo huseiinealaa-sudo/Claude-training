@@ -193,8 +193,7 @@
        "t": "dict",
        "say": "I'd rather ya didn forward it",
        "a": [
-        "I'd rather you didn't forward it",
-        "Id rather you didnt forward it"
+        "I'd rather you didn't forward it"
        ],
        "why": "rather you ← رادَ يَ، وdidn't ← دِدن."
       }
@@ -682,8 +681,7 @@
        "t": "dict",
        "say": "I'd rather ya hadn askt",
        "a": [
-        "I'd rather you hadn't asked",
-        "Id rather you hadnt asked"
+        "I'd rather you hadn't asked"
        ],
        "why": "hadn't ← هادن بسقوط t."
       },
@@ -708,8 +706,7 @@
        "t": "dict",
        "say": "Its hy time we had a policy",
        "a": [
-        "It's high time we had a policy",
-        "Its high time we had a policy"
+        "It's high time we had a policy"
        ],
        "why": "it's high time + ماضٍ بسيط."
       },
@@ -1002,7 +999,8 @@
        "q": "صحّح: <code dir=ltr>It's time we go home.</code>",
        "a": [
         "It's time we went home",
-        "Its time we went home"
+        "{It is time|It is high time|It is about time} we went home",
+        "It is time {to go|for us to go} home"
        ],
        "why": "it's time + ماضٍ بسيط."
       },
@@ -1034,7 +1032,8 @@
        "t": "gap",
        "q": "<code dir=ltr>With ___ , I'd have escalated it sooner.</code>",
        "a": [
-        "hindsight"
+        "hindsight",
+        "the benefit of hindsight"
        ],
        "why": "with hindsight ← بأثر رجعيّ."
       }
@@ -1226,7 +1225,8 @@
        "t": "gap",
        "q": "<code dir=ltr>With ___ , the signals were obvious.</code>",
        "a": [
-        "hindsight"
+        "hindsight",
+        "the benefit of hindsight"
        ],
        "why": "بأثر رجعيّ."
       },
@@ -1252,7 +1252,8 @@
        "t": "correct",
        "q": "صحّح: <code dir=ltr>I'd rather to wait outside.</code>",
        "a": [
-        "I'd rather wait outside"
+        "I'd rather wait outside",
+        "I would rather wait outside"
        ],
        "why": "مصدرٌ مجرّد بلا to."
       },
@@ -1261,7 +1262,8 @@
        "q": "صحّح: <code dir=ltr>It's time we go.</code>",
        "a": [
         "It's time we went",
-        "Its time we went"
+        "{It is time|It is high time|It is about time} we {went|left}",
+        "It is time {to go|for us to go}"
        ],
        "why": "ماضٍ بسيط بعد it's time."
       },
@@ -1309,8 +1311,7 @@
        "t": "dict",
        "say": "I'd rather ya didn menshun it",
        "a": [
-        "I'd rather you didn't mention it",
-        "Id rather you didnt mention it"
+        "I'd rather you didn't mention it"
        ],
        "why": "rather you ← رادَ يَ."
       },

@@ -209,7 +209,9 @@
        "t": "correct",
        "q": "صحّح: <code dir=ltr>He explained me the process and said me to wait.</code>",
        "a": [
-        "He explained the process to me and told me to wait"
+        "He explained the process to me and told me to wait",
+        "He explained the process to me and {told|asked} me to wait",
+        "He explained the process to me and said {I should wait|to wait}"
        ],
        "why": "explain … to me، وtell تحتاج مفعولاً شخصيّاً."
       },
@@ -218,7 +220,8 @@
        "q": "صحّح: <code dir=ltr>I work here since three years and I am agree with the policy.</code>",
        "a": [
         "I have worked here for three years and I agree with the policy",
-        "I've worked here for three years and I agree with the policy"
+        "I've worked here for three years and I agree with the policy",
+        "I have {worked|been working} here for three years and I agree with the policy"
        ],
        "why": "مضارعٌ تامّ + for، وagree فعل."
       },
@@ -252,8 +255,7 @@
        "t": "dict",
        "say": "Didja hear wut she sed abowdit?",
        "a": [
-        "Did you hear what she said about it?",
-        "Did you hear what she said about it"
+        "Did you hear what she said about it?"
        ],
        "why": "did you ← دِدجَ، وabout it ← أباودِت."
       }
@@ -746,8 +748,7 @@
        "t": "dict",
        "say": "Yer gunna hayt this but I think we shud kill it",
        "a": [
-        "You're gonna hate this but I think we should kill it",
-        "Youre gonna hate this but I think we should kill it"
+        "You're gonna hate this but I think we should kill it"
        ],
        "why": "going to ← gonna، وyou're ← يَر."
       },
@@ -755,8 +756,7 @@
        "t": "dict",
        "say": "Nobody's yoozd it in the last four releases",
        "a": [
-        "Nobody's used it in the last four releases",
-        "Nobodys used it in the last four releases"
+        "Nobody's used it in the last four releases"
        ],
        "why": "nobody's ← اختزال has."
       },
@@ -764,8 +764,7 @@
        "t": "dict",
        "say": "Is thad akshully true or is it true the way its scoped?",
        "a": [
-        "Is that actually true or is it true the way it's scoped?",
-        "Is that actually true or is it true the way its scoped"
+        "Is that actually true or is it true the way it's scoped?"
        ],
        "why": "actually ← أكشوَلي، وthat ← ذَد."
       },
@@ -782,8 +781,7 @@
        "t": "dict",
        "say": "It wudn-ta tawt ya ennything",
        "a": [
-        "It wouldn't have taught you anything",
-        "It wouldnt have taught you anything"
+        "It wouldn't have taught you anything"
        ],
        "why": "wouldn't have ← ووْدنْتَ، وyou ← يَ."
       },
@@ -791,8 +789,7 @@
        "t": "dict",
        "say": "Fer wut its worth I'd hav killd it in March",
        "a": [
-        "For what it's worth I'd have killed it in March",
-        "For what its worth Id have killed it in March"
+        "For what it's worth I'd have killed it in March"
        ],
        "why": "for what ← فَروت، وI'd have ← آيدَف."
       }
@@ -1083,7 +1080,8 @@
        "a": [
         "In my view, we should discuss it these days",
         "In my view, we should discuss it now",
-        "From my point of view, we should discuss it now"
+        "From my point of view, we should discuss it now",
+        "{In my view|In my opinion|From my point of view|I think|I believe}{,|} we should discuss it {now|these days|today|nowadays|right now|}"
        ],
        "why": "ثلاثة أخطاء: according to me، وdiscuss about، وnowadays في غير موضعها."
       },
@@ -1092,7 +1090,8 @@
        "q": "صحّح: <code dir=ltr>He gave me an advice and many informations.</code>",
        "a": [
         "He gave me some advice and a lot of information",
-        "He gave me advice and information"
+        "He gave me advice and information",
+        "He gave me {some advice|a piece of advice|advice} and {a lot of|lots of|some|much|plenty of|} information"
        ],
        "why": "advice وinformation غير معدودتين."
       },
@@ -1101,7 +1100,8 @@
        "q": "صحّح: <code dir=ltr>I am working here since 2019 and I am agree with the changes.</code>",
        "a": [
         "I have been working here since 2019 and I agree with the changes",
-        "I've been working here since 2019 and I agree with the changes"
+        "I've been working here since 2019 and I agree with the changes",
+        "I have {worked|been working} here since 2019 and I agree with the changes"
        ],
        "why": "مضارعٌ تامّ مستمرّ + since، وagree فعل."
       },
@@ -1343,7 +1343,8 @@
        "q": "صحّح: <code dir=ltr>He said me that he will discuss about it.</code>",
        "a": [
         "He told me that he would discuss it",
-        "He told me he would discuss it"
+        "He told me he would discuss it",
+        "He {told me|said|said to me} {that |}he would discuss it"
        ],
        "why": "tell + شخص، وwill ← would، وdiscuss بلا about."
       },
@@ -1352,7 +1353,8 @@
        "q": "صحّح: <code dir=ltr>If I would have known, I wouldn't of signed.</code>",
        "a": [
         "If I had known, I wouldn't have signed",
-        "If I'd known, I wouldn't have signed"
+        "If I'd known, I wouldn't have signed",
+        "I would not have signed if I had known"
        ],
        "why": "لا would في شقّ if، وwould have لا would of."
       },
@@ -1361,7 +1363,8 @@
        "q": "صحّح: <code dir=ltr>There are many researches and evidences about this.</code>",
        "a": [
         "There is a lot of research and evidence about this",
-        "There is considerable research and evidence on this"
+        "There is considerable research and evidence on this",
+        "There is {a lot of|considerable|much|plenty of|a great deal of|lots of|} {research and evidence|evidence and research} {about|on|for} this"
        ],
        "why": "الاسمان غير معدودين."
       },
@@ -1370,7 +1373,9 @@
        "q": "صحّح: <code dir=ltr>I am agree, but the prices are very expensive.</code>",
        "a": [
         "I agree, but the prices are very high",
-        "I agree, but prices are high"
+        "I agree, but prices are high",
+        "I agree, but {the |}prices are {very|too|so|really|} high",
+        "I agree, but it is {very |too |}expensive"
        ],
        "why": "agree فعل، والسعر مرتفع لا غالٍ."
       },
@@ -1428,8 +1433,7 @@
        "t": "dict",
        "say": "Wudaya wan me ta do abowdit?",
        "a": [
-        "What do you want me to do about it?",
-        "What do you want me to do about it"
+        "What do you want me to do about it?"
        ],
        "why": "what do you ← وودَيَ، وabout it ← أباودِت."
       }

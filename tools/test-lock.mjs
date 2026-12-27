@@ -32,9 +32,9 @@ const cls=async(p,name)=>await p.locator('.unit',{hasText:name}).first().getAttr
   ck((await p.locator('.unit.locked').count())===23,'عدد المقفلة = '+await p.locator('.unit.locked').count()+' (٢٣ = ٢٦ − الصوتيّات − البنك − الوحدة ١)');
   /* تخطّي القفل بكتابة العنوان */
   await p.goto(U+'#/unit/unit-20'); await p.waitForTimeout(1400);
-  ck(await p.locator('.hero h1').isVisible(),'كتابة #/unit/unit-20 تُعيدك إلى الرئيسة');
+  ck(await p.locator('.cont h1').isVisible(),'كتابة #/unit/unit-20 تُعيدك إلى الرئيسة');
   await p.goto(U+'#/unit/unit-20/3'); await p.waitForTimeout(1400);
-  ck(await p.locator('.hero h1').isVisible(),'وكذلك الدخول إلى درسٍ بعينه داخل وحدةٍ مقفلة');
+  ck(await p.locator('.cont h1').isVisible(),'وكذلك الدخول إلى درسٍ بعينه داخل وحدةٍ مقفلة');
   await b.close();
 }
 /* ── الحالة ٢: اجتاز الوحدة ١ بـ٩٠٪ ── */
