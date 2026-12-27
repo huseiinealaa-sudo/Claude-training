@@ -1146,8 +1146,8 @@ function speedPanel(nx) {
   const t = el("div", "sp-t");
   t.appendChild(el("h2", "", "سرعة فهمك"));
   t.appendChild(el("p", "", top ? "تفهم الإنجليزيّة بسرعة المتحدّث الأصليّ."
-    : lv === 3 ? "تتدرّب على سرعة المتحدّث الأصليّ. فهمتَ " + n2(n) + " من " + n2(STEP) + " نصوص."
-    : "تتدرّب على " + n2(VOX.WPM[lv]) + " كلمة في الدقيقة. فهمتَ " + n2(n) + " من " + n2(STEP) + " نصوص لتصعد إلى " + n2(VOX.WPM[lv + 1]) + "."));
+    : lv === 3 ? "تتدرّب على سرعة المتحدّث الأصليّ. " + (n ? "فهمتَ " + n2(n) + " من " + n2(STEP) + " نصوص." : "بقي أن تفهم بها " + n2(STEP) + " نصوص.")
+    : "تتدرّب على " + n2(VOX.WPM[lv]) + " كلمة في الدقيقة. " + (n ? "فهمتَ " + n2(n) + " من " + n2(STEP) : "افهم " + n2(STEP)) + " نصوص لتصعد إلى " + n2(VOX.WPM[lv + 1]) + "."));
   const d = el("div", "sp-d"); for (let i = 0; i < STEP; i++) d.appendChild(el("i", i < n ? "on" : "")); t.appendChild(d);
   /* أقرب حوارٍ مفتوح لم يُفهم بهذه السرعة */
   const L = COURSE.units.filter(u => u.status === "ready" && !u.pinned && !unitLock(u)).sort((a, b) => a.n - b.n);
