@@ -1,0 +1,12 @@
+name: build-audio
+on:
+  push:
+    branches: ["feature/natural-voice"]
+    paths: [".github/workflows/build-audio.yml"]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: nproc; free -g | head -2; lscpu | grep -i "model name"; which ffmpeg espeak-ng python3 node || true; python3 --version
