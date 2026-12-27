@@ -170,7 +170,8 @@
        "q": "صحّح: <code dir=ltr>She asked me what did I want.</code>",
        "a": [
         "She asked me what I wanted",
-        "She asked what I wanted"
+        "She asked what I wanted",
+        "She asked {me |}what I wanted"
        ],
        "why": "يُحذف did ويعود الترتيب الخبريّ."
       },
@@ -699,8 +700,7 @@
        "t": "dict",
        "say": "Wuddy tell ya?",
        "a": [
-        "What did he tell you?",
-        "What did he tell you"
+        "What did he tell you?"
        ],
        "why": "what did he ← «وودي»، وyou ← يَ."
       },
@@ -985,7 +985,8 @@
        "a": [
         "He told me that the office was closed",
         "He said that the office was closed",
-        "He told me the office was closed"
+        "He told me the office was closed",
+        "He {told me|said|said to me} {that |}the office was closed"
        ],
        "why": "say لا تأخذ مفعولاً شخصيّاً مباشراً."
       },
@@ -995,7 +996,9 @@
        "a": [
         "In my view, the policy failed",
         "In my opinion, the policy failed",
-        "I think the policy failed"
+        "I think the policy failed",
+        "{In my view|In my opinion|From my point of view|To me}, the policy {failed|has failed}",
+        "I {think|believe} {that |}the policy {failed|has failed}"
        ],
        "why": "according to للآخرين لا للنفس."
       },
@@ -1003,7 +1006,8 @@
        "t": "correct",
        "q": "صحّح: <code dir=ltr>They discussed about the reform for an hour.</code>",
        "a": [
-        "They discussed the reform for an hour"
+        "They discussed the reform for an hour",
+        "They {discussed|talked about} the reform for an hour"
        ],
        "why": "discuss فعلٌ متعدٍّ بلا حرف جرّ."
       },
@@ -1209,7 +1213,8 @@
        "t": "gap",
        "q": "<code dir=ltr>He asked me ___ I was staying or leaving.</code>",
        "a": [
-        "whether"
+        "whether",
+        "if"
        ],
        "why": "خياران ← whether."
       },
@@ -1234,7 +1239,8 @@
        "q": "صحّح: <code dir=ltr>He said me he was busy.</code>",
        "a": [
         "He told me he was busy",
-        "He said he was busy"
+        "He said he was busy",
+        "He {told me|said|said to me} {that |}he was busy"
        ],
        "why": "tell تحتاج شخصاً وsay لا."
       },
@@ -1244,7 +1250,8 @@
        "a": [
         "She asked me where I worked",
         "She asked me where I work",
-        "She asked where I worked"
+        "She asked where I worked",
+        "She asked {me |}where I {work|worked|was working}"
        ],
        "why": "لا do في السؤال المنقول."
       },
@@ -1252,7 +1259,8 @@
        "t": "correct",
        "q": "صحّح: <code dir=ltr>We discussed about the new custom.</code>",
        "a": [
-        "We discussed the new custom"
+        "We discussed the new custom",
+        "We {discussed|talked about} the new custom"
        ],
        "why": "discuss متعدٍّ مباشرةً."
       },
@@ -1262,7 +1270,9 @@
        "a": [
         "In my view, the reform will fail",
         "In my opinion, the reform will fail",
-        "I think the reform will fail"
+        "I think the reform will fail",
+        "{In my view|In my opinion|From my point of view|To me}, the reform will fail",
+        "I {think|believe} {that |}the reform will fail"
        ],
        "why": "لا تُستعمل according to مع النفس."
       },
@@ -1302,8 +1312,7 @@
        "t": "dict",
        "say": "He wuz like, thats not wud-I sed",
        "a": [
-        "He was like, that's not what I said",
-        "He was like thats not what I said"
+        "He was like, that's not what I said"
        ],
        "why": "be like + what I ← وودآي."
       },
@@ -1319,8 +1328,7 @@
        "t": "dict",
        "say": "Wuddy say abowdit?",
        "a": [
-        "What did he say about it?",
-        "What did he say about it"
+        "What did he say about it?"
        ],
        "why": "what did he ← وودي، وabout it ← أباودِت."
       },

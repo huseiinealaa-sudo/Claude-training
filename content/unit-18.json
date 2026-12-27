@@ -683,8 +683,7 @@
        "t": "dict",
        "say": "It can-ta bin the antibiodic",
        "a": [
-        "It can't have been the antibiotic",
-        "It cant have been the antibiotic"
+        "It can't have been the antibiotic"
        ],
        "why": "can't have ← «كانتَ»، وantibiotic ← flap T."
       },
@@ -1002,7 +1001,8 @@
        "a": [
         "I've been ill for three days",
         "I have been ill for three days",
-        "I've been sick for three days"
+        "I've been sick for three days",
+        "I have been {ill|sick|unwell} for three days"
        ],
        "why": "مضارعٌ تامّ + for."
       },
@@ -1010,7 +1010,10 @@
        "t": "correct",
        "q": "صحّح: <code dir=ltr>I did an operation last year.</code>",
        "a": [
-        "I had an operation last year"
+        "I had an operation last year",
+        "I had {an operation|surgery} last year",
+        "I underwent {an operation|surgery} last year",
+        "Last year I had {an operation|surgery}"
        ],
        "why": "المريض «يخضع» للعمليّة لا «يجريها»."
       },
@@ -1042,7 +1045,11 @@
        "t": "gap",
        "q": "<code dir=ltr>The most likely ___ is that she stopped the dose early.</code>",
        "a": [
-        "explanation"
+        "explanation",
+        "reason",
+        "cause",
+        "scenario",
+        "possibility"
        ],
        "why": "صيغة تخمينٍ تحليليّة."
       }
@@ -1253,7 +1260,8 @@
        "q": "صحّح: <code dir=ltr>I must to see a specialist.</code>",
        "a": [
         "I must see a specialist",
-        "I have to see a specialist"
+        "I have to see a specialist",
+        "I {must|need to|have to|have got to} see a specialist"
        ],
        "why": "must بلا to."
       },
@@ -1262,7 +1270,8 @@
        "q": "صحّح: <code dir=ltr>She is ill from a week.</code>",
        "a": [
         "She has been ill for a week",
-        "She's been ill for a week"
+        "She's been ill for a week",
+        "She has been {ill|sick|unwell} for a week"
        ],
        "why": "مضارعٌ تامّ + for."
       },
@@ -1270,7 +1279,9 @@
        "t": "correct",
        "q": "صحّح: <code dir=ltr>He did an operation in March.</code>",
        "a": [
-        "He had an operation in March"
+        "He had an operation in March",
+        "He had {an operation|surgery} in March",
+        "He underwent {an operation|surgery} in March"
        ],
        "why": "had an operation للمريض."
       },
@@ -1328,8 +1339,7 @@
        "t": "dict",
        "say": "Lets rule thad out first",
        "a": [
-        "Let's rule that out first",
-        "Lets rule that out first"
+        "Let's rule that out first"
        ],
        "why": "that out ← ذَداوت بالربط."
       },
