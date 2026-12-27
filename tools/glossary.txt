@@ -1592,7 +1592,6 @@ word=كلمة
 work=يعمل؛ عمل
 workable=قابل للتطبيق
 workaround=حلّ التفافيّ
-working=عاملٌ، يعمل
 workplace=مكان العمل
 world=عالم
 worry=يقلق
