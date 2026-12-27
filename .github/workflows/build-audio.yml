@@ -77,7 +77,7 @@ jobs:
         with: { path: /tmp/shards }
       - run: |
           node tools/audio-jobs.mjs --prune
-          for d in /tmp/shards/*; do [ -d "$d/audio" ] && cp -rn "$d/audio" . ; cp -f "$d"/tools/voice/report-*.json tools/voice/ 2>/dev/null; done
+          for d in /tmp/shards/*; do [ -d "$d/audio" ] && cp -rn "$d/audio" . ; cp -f "$d"/tools/voice/report-*.json tools/voice/ 2>/dev/null || true; done   # لا شيء ناقصاً: لا مقاطع لتُنسخ
           python3 - <<'PY'
           import json, glob, os
           p = "tools/voice/report.json"; old = {r["id"]: r for r in json.load(open(p))} if os.path.exists(p) else {}
