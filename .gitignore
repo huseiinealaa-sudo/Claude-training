@@ -27,3 +27,7 @@ __pycache__/
 v2-*.png
 final-*.png
 shot*.png
+
+# قوائم توليد الصوت المؤقّتة (تُبنى من المحتوى)
+tools/voice/jobs.json
+tools/voice/report-*.json

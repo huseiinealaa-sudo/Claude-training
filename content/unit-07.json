@@ -709,13 +709,12 @@
       },
       {
        "t": "dict",
-       "say": "Thas flight's bin delayed",
+       "say": "That flight's bin delayed",
        "a": [
         "That flight's been delayed",
-        "That flight has been delayed",
-        "thats flight been delayed"
+        "That flight has been delayed"
        ],
-       "why": "that's تفقد t، وbeen → «بِن»."
+       "why": "flight's هنا اختصار flight has، وbeen → «بِن»."
       },
       {
        "t": "dict",
