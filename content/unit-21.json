@@ -519,11 +519,11 @@
     {
      "type": "note",
      "title": "Before you listen",
-     "html": "Two friends disagree about a film. The language is informal and fast, and it is full of reduced clauses — <code dir=ltr>the bit shot in the car</code>, <code dir=ltr>the guy playing the brother</code>.<span class=n-ar>صديقان يختلفان حول فيلم. اللغة سريعة وغير رسميّة ومليئة بالجمل الموصولة المختصرة.</span>"
+     "html": "Two friends disagree about a film. The language is informal and fast, and it is full of reduced clauses — <code dir=ltr>the scene shot in the car</code>, <code dir=ltr>the guy playing the brother</code>.<span class=n-ar>صديقان يختلفان حول فيلم. اللغة سريعة وغير رسميّة ومليئة بالجمل الموصولة المختصرة.</span>"
     },
     {
      "type": "dialogue",
-     "title": "The Bit Shot in the Car",
+     "title": "The Scene Shot in the Car",
      "titleAr": "المشهد المصوّر في السيّارة",
      "lines": [
       {
@@ -543,7 +543,7 @@
       },
       {
        "sp": "Hind",
-       "en": "Did you watch the bit shot in the car? Nothing is said and everything happens.",
+       "en": "Did you watch the scene shot in the car? Nothing is said and everything happens.",
        "ar": "هل شاهدت المشهد المصوّر في السيّارة؟ لا يُقال شيء ويحدث كلّ شيء."
       },
       {
@@ -621,12 +621,12 @@
       },
       {
        "t": "mcq",
-       "q": "<code dir=ltr>the bit shot in the car</code> is a reduction of",
+       "q": "<code dir=ltr>the scene shot in the car</code> is a reduction of",
        "opts": [
-        "the bit that shot the car",
-        "the bit that was shot in the car",
-        "the bit shooting in the car",
-        "the bit to shoot in the car"
+        "the scene that shot the car",
+        "the scene that was shot in the car",
+        "the scene shooting in the car",
+        "the scene to shoot in the car"
        ],
        "a": 1,
        "why": "مبنيّ للمجهول مختصر."
@@ -687,9 +687,9 @@
      "qs": [
       {
        "t": "dict",
-       "say": "Did ya wotch the bit shot in the car?",
+       "say": "Did ya wotch the scene shot in the car?",
        "a": [
-        "Did you watch the bit shot in the car?"
+        "Did you watch the scene shot in the car?"
        ],
        "why": "did you ← دِيَ، وwatch ← ووتش."
       },
@@ -707,7 +707,7 @@
        "a": [
         "Having seen it twice I'd say it's better"
        ],
-       "why": "Having ← هافِن بسقوط g."
+       "why": "Having + التصريف الثالث: بعد أن شاهدته مرّتين. وit ملتصقةٌ بـtwice."
       },
       {
        "t": "dict",

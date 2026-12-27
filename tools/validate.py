@@ -21,6 +21,18 @@ stats = {"units": 0, "days": 0, "blocks": 0, "qs": 0, "vocab": 0, "reading": 0, 
 course = json.load(io.open("content/course.json", encoding="utf-8"))
 ready = [u for u in course["units"] if u["status"] == "ready"]
 ids = [u["id"] for u in ready]
+ndays = {u["id"]: u.get("days") for u in ready}
+SEEN = {}                                              # كلّ كلمةٍ قابلةٍ للّمس ← أين وردت
+
+def tidy(h):
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", re.sub(r"<br\s*/?>", " ", str(h))).replace("’", "'")).strip()
+def touch(text, at):
+    for w in re.findall(r"[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ']*", tidy(text)):
+        SEEN.setdefault(re.sub(r"'s$", "", w.strip("'"), flags=re.I).lower(), at)
+def braces(s, at):
+    """«{a|b|}» بدائل داخل الإجابة: أقواسٌ متوازنة غير متداخلة، وفي كلٍّ منها خطّ فاصل"""
+    if s.count("{") != s.count("}") or re.search(r"\{[^{}]*\{", s) or any("|" not in x for x in re.findall(r"\{([^{}]*)\}", s)):
+        err.append("%s: أقواس بدائل غير سليمة في «%s»" % (at, s))
 
 for uid in ids:
     p = "content/%s.json" % uid
@@ -33,6 +45,8 @@ for uid in ids:
         err.append("%s: معرّف داخليّ مخالف (%s)" % (uid, d.get("id")))
     for k in ("icon", "title", "days"):
         if k not in d: err.append("%s: مفتاح ناقص %s" % (uid, k))
+    if ndays[uid] != len(d.get("days", [])):
+        err.append("%s: days في course.json = %s والأيّام الفعليّة %d" % (uid, ndays[uid], len(d.get("days", []))))
     for day in d.get("days", []):
         stats["days"] += 1
         if "n" not in day or "type" not in day or "title" not in day:
@@ -64,6 +78,7 @@ for uid in ids:
                             err.append("%s: مثال ناقص عند %s" % (uid, it.get("w")))
             if t == "reading":
                 stats["reading"] += 1
+                touch(b.get("en", ""), "%s/%s" % (uid, day.get("n")))
                 words = len(re.sub(r"<[^>]+>", " ", b.get("en", "")).split())
                 floor = 50 if uid == "bank" else 150
                 if words < floor: err.append("%s: نصّ القراءة قصير (%d كلمة)" % (uid, words))
@@ -72,6 +87,7 @@ for uid in ids:
                         err.append("%s: مفتاح قراءةٍ غير ثنائيّ" % uid)
             if t == "dialogue":
                 stats["dialogue"] += 1
+                for l in b.get("lines", []): touch(l.get("en", ""), "%s/%s" % (uid, day.get("n")))
                 if len(b.get("lines", [])) < 10:
                     err.append("%s: حوارٌ قصير (%d سطراً)" % (uid, len(b.get("lines", []))))
             if t == "watch":
@@ -100,6 +116,8 @@ for uid in ids:
                         a = q.get("a")
                         if not isinstance(a, list) or not a or not all(isinstance(x, str) and x.strip() for x in a):
                             err.append("%s/%s س%d: %s بإجاباتٍ غير سليمة" % (uid, day.get("n"), i, kind))
+                        else:
+                            for x in a: braces(x, "%s/%s س%d" % (uid, day.get("n"), i))
                     if kind == "dict" and not q.get("say"):
                         err.append("%s/%s س%d: dict بلا say" % (uid, day.get("n"), i))
                     if kind == "order":
@@ -108,8 +126,18 @@ for uid in ids:
                             err.append("%s/%s س%d: order ناقص" % (uid, day.get("n"), i))
                         elif sorted(ws) != sorted(a.split()):
                             err.append("%s/%s س%d: كلمات order لا تطابق الإجابة" % (uid, day.get("n"), i))
+                        for x in q.get("alt", []):          # ترتيبٌ آخر صحيح للكلمات نفسها
+                            if sorted(w.lower() for w in ws or []) != sorted(x.lower().split()):
+                                err.append("%s/%s س%d: alt بكلماتٍ غير كلمات السؤال «%s»" % (uid, day.get("n"), i, x))
                 if b.get("isTest") and len(b.get("qs", [])) < 20:
                     err.append("%s: اختبار الوحدة أقلّ من ٢٠ سؤالاً (%d)" % (uid, len(b["qs"])))
+
+# لكلّ كلمةٍ قابلةٍ للّمس معنى
+gloss = json.load(io.open("content/glossary.json", encoding="utf-8"))
+for w, at in sorted(SEEN.items()):
+    v = gloss.get(w)
+    if not v or (isinstance(v, list) and (len(v) != 2 or not v[1])):
+        err.append("%s: «%s» بلا معنى — أضفها إلى tools/glossary.txt وشغّل tools/build_glossary.py" % (at, w))
 
 # فحص وسوم HTML معطوبة ونصوص غير عربيّة/إنجليزيّة
 BAD = re.compile(r'class=[؀-ۿ]|<span class=n-ar>\s*</span>|[Ѐ-ӿ]')
@@ -118,9 +146,9 @@ for p in sorted(glob.glob("content/*.json")):
     for m in BAD.finditer(s):
         err.append("%s: نصٌّ مشبوه عند الموضع %d: %r" % (p, m.start(), s[max(0,m.start()-30):m.start()+40]))
 
-print("📊 %d وحدة | %d يوماً | %d كتلة | %d سؤالاً | %d مفردة | %d نصّ قراءة | %d حواراً"
+print("📊 %d وحدة | %d يوماً | %d كتلة | %d سؤالاً | %d مفردة | %d نصّ قراءة | %d حواراً | %d كلمةً بمعناها"
       % (stats["units"], stats["days"], stats["blocks"], stats["qs"],
-         stats["vocab"], stats["reading"], stats["dialogue"]))
+         stats["vocab"], stats["reading"], stats["dialogue"], len(SEEN)))
 if err:
     print("\n❌ %d مشكلة:" % len(err))
     for e in err[:60]: print("  •", e)

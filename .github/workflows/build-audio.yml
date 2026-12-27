@@ -85,7 +85,9 @@ jobs:
               for r in json.load(open(f)): old[r["id"]] = r
               os.remove(f)
           need = {j["id"] for j in json.load(open("tools/voice/jobs.json"))}
-          json.dump(sorted((r for r in old.values() if r["id"] in need and r["e"] > 0), key=lambda r: r["id"]), open(p, "w"), ensure_ascii=False, indent=0)
+          rows = sorted((r for r in old.values() if r["id"] in need and r["e"] > 0), key=lambda r: r["id"])
+          if rows: json.dump(rows, open(p, "w"), ensure_ascii=False, indent=0)
+          elif os.path.exists(p): os.remove(p)
           PY
           rm -f tools/voice/jobs.json
           node tools/audio-jobs.mjs --check || true

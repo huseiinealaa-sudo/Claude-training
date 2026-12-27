@@ -11,6 +11,7 @@ key = lambda w: re.sub(r"'s$", "", w.replace("’", "'").strip("'"), flags=re.I)
 nlp = spacy.load("en_core_web_sm", disable=["ner", "parser"])
 T = []
 for f in sorted(glob.glob(os.path.join(R, "content/*.json"))):
+    if os.path.basename(f) in ("course.json", "glossary.json"): continue
     for d in json.load(open(f, encoding="utf-8")).get("days", []):
         for b in d["blocks"]:
             if b["type"] == "dialogue": T += [tidy(l["en"]) for l in b["lines"]]

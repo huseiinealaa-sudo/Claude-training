@@ -15,8 +15,8 @@
   --bg:#1f2747; --bg-2:#2c2a5e; --sheet:rgba(255,255,255,.09); --raise:rgba(255,255,255,.14); --solid:#2f3968;
   --ink:#f4f7ff; --muted:#c3cce8; --dim:#a3aed0;
   --line:rgba(255,255,255,.17); --line-2:rgba(255,255,255,.32); --well:rgba(0,0,0,.18); --chip:rgba(255,255,255,.10);
-  --act:#4fd0e6; --on-act:#05222b; --act-bg:rgba(79,208,230,.15);
-  --brass:#f3c04e; --brass-bg:rgba(243,192,78,.14); --leaf:#4fd6a2; --leaf-bg:rgba(79,214,162,.14); --rose:#ff91a1; --rose-bg:rgba(255,145,161,.14);
+  --act:#62d6ea; --on-act:#05222b; --act-bg:rgba(79,208,230,.14);
+  --brass:#f3c04e; --brass-bg:rgba(243,192,78,.14); --leaf:#4fd6a2; --leaf-bg:rgba(79,214,162,.14); --rose:#ffabb8; --rose-bg:rgba(255,145,161,.12);
   --fem:#c9b6ff; --masc:#7fdcef;
   --cont:#123c4c; --cont-ink:#eefaff;
   --f:Plex,"SF Arabic","Geeza Pro",-apple-system,"Segoe UI",Tahoma,sans-serif;
@@ -156,7 +156,10 @@ html[data-theme=light] .bar{background:linear-gradient(180deg,#232a3b 0,#232a3b 
 .lvl-head h2{font-size:1.16rem} .lvl-head span{font-size:.92rem;font-weight:600;color:var(--muted)}
 .units{margin-bottom:26px}
 .unit{display:flex;align-items:center;gap:13px;width:100%;text-align:right;padding:13px 2px;border-bottom:1px solid var(--line)}
-.unit .ico{flex:none;width:34px;text-align:center;font-size:1.36rem;line-height:1}
+.unit .ico{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:700;border:1.5px solid var(--line-2)}
+.unit.pin .ico{border-color:transparent;background:var(--act-bg);color:var(--act)} .unit .ico .ic{width:20px;height:20px}
+.unit.now .ico{background:var(--act);border-color:var(--act);color:var(--on-act)}
+.unit.done .ico{border-color:transparent;background:var(--leaf-bg);color:var(--leaf)}
 .unit .m{flex:1;min-width:0}
 .unit .m b{display:block;font-weight:600;line-height:1.55}
 .unit .m span{display:block;font-size:.86rem;color:var(--muted);line-height:1.6}
@@ -164,7 +167,7 @@ html[data-theme=light] .bar{background:linear-gradient(180deg,#232a3b 0,#232a3b 
 .unit .pct span{position:absolute;font-size:.66rem;font-weight:700;color:var(--ink)}
 .ring{width:38px;height:38px;transform:rotate(-90deg)} .ring circle{fill:none;stroke:var(--chip);stroke-width:4} .ring .v{stroke:var(--act)}
 .unit.done .pct{color:var(--leaf)}
-.unit.locked{cursor:default} .unit.locked .ico{filter:grayscale(1);opacity:.45} .unit.locked .m{opacity:.62}
+.unit.locked{cursor:default} .unit.locked .ico{opacity:.5} .unit.locked .m{opacity:.62}
 .unit.locked.next .m{opacity:1} .unit.locked.next .m span{color:var(--brass)}
 .unit.soon{opacity:.45}
 footer{text-align:center;color:var(--dim);font-size:.86rem;padding:22px 0 6px}
@@ -184,7 +187,6 @@ footer{text-align:center;color:var(--dim);font-size:.86rem;padding:22px 0 6px}
 .day.locked{opacity:.55}
 .day .m{flex:1;min-width:0} .day .m b{display:block;font-weight:600;line-height:1.55}
 .day .m span{display:block;font-size:.87rem;color:var(--muted);line-height:1.6}
-.kind{flex:none;font-size:.82rem;color:var(--dim)}
 
 /* ---------- كتل الدرس ---------- */
 .note{background:var(--sheet);border:1px solid var(--line);border-radius:var(--r);padding:18px 18px 16px;margin-bottom:22px}

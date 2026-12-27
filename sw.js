@@ -1,6 +1,7 @@
 /* Service Worker — يجعل التطبيق يعمل كاملاً بلا إنترنت
    ارفع V مع كلّ تغيير في assets أو content، وإلّا بقي التطبيق المثبَّت على نسخته القديمة.
-   ذاكرة التسجيلات AUDIO مستقلّةٌ عن V: ملفّاتها لا تتغيّر أبداً، فلا تُمحى مع التحديث. */
+   ذاكرة التسجيلات AUDIO مستقلّةٌ عن V فلا تُمحى مع التحديث: اسم الملفّ بصمة نصّه.
+   وإن أُعيد توليد تسجيلٍ لنصٍّ لم يتغيّر (لتصحيح نطقه) فارفع رقم AUDIO هنا وفي assets/app.js. */
 const V = "en-course-v5-0";
 const AUDIO = "en-audio-1";
 const UNITS = Array.from({ length: 24 }, (_, i) => "./content/unit-" + String(i + 1).padStart(2, "0") + ".json");
@@ -35,10 +36,11 @@ async function audio(url) {
   if (r.status === 200) c.put(url, r.clone()).catch(() => {});
   return r;
 }
-/* ما سواها: الشبكة أوّلاً كي يبقى محدَّثاً، فإن تأخّرت أو انقطعت فالمحفوظ */
+/* ما سواها: الشبكة أوّلاً كي يبقى محدَّثاً، فإن تأخّرت أو انقطعت فالمحفوظ.
+   no-cache: نسأل الخادم كلّ مرّة، فلا تجتمع صفحةٌ جديدة وشيفرةٌ قديمة من ذاكرة المتصفّح */
 async function fresh(req) {
   const c = await caches.open(V);
-  const net = fetch(req).then(r => { if (r.ok) c.put(req, r.clone()).catch(() => {}); return r; });
+  const net = fetch(req, { cache: "no-cache" }).then(r => { if (r.ok) c.put(req, r.clone()).catch(() => {}); return r; });
   const saved = await c.match(req, { ignoreSearch: true });
   if (!saved) return net.catch(() => req.mode === "navigate" ? c.match("./English-A2-to-B2.html") : Response.error());
   const slow = new Promise(ok => setTimeout(() => ok(saved), 3500));

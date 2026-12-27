@@ -128,15 +128,17 @@ function migrate() {
     });
     if (n) {
       try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}   /* نثبّته فوراً لئلّا يضيع */
-      setTimeout(() => toast("نُقل تقدّمك السابق: " + n2(n) + " عنصراً إلى نظام التكرار."), 1200);
+      setTimeout(() => toast("نُقل تقدّمك السابق: " + cnt(n, "بطاقة", "بطاقتان", "بطاقات") + " إلى المراجعة."), 1200);
     }
   } catch (e) {}
 }
 let saveT = null;
-function save() {
-  clearTimeout(saveT);
-  saveT = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }, 150);
-}
+let sealed = false;                                          // بعد استعادة نسخةٍ لا نكتب فوقها قبل إعادة التحميل
+const flush = () => { if (!saveT || sealed) return; clearTimeout(saveT); saveT = 0; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+function save() { clearTimeout(saveT); saveT = setTimeout(flush, 150); }
+/* إغلاق التطبيق بعد لمسةٍ أخيرة لا يضيّعها */
+addEventListener("pagehide", flush);
+document.addEventListener("visibilitychange", () => { if (document.hidden) flush(); });
 
 /* السلسلة اليوميّة */
 function touchStreak() {
@@ -357,7 +359,7 @@ function silence(ms) {
 /* iOS لا يسمح بالصوت قبل لمسة؛ نفتح القفل بأوّل لمسةٍ ثمّ يبقى مفتوحاً للعنصر نفسه */
 let AUok = false;
 function unlockAudio() {
-  if (AUok || !AU || !AU.paused) return;
+  if (AUok || !AU || PLAY || !AU.paused) return;            // جملةٌ موقوفةٌ مؤقّتاً لا يُستبدل بها الصمت
   try {
     AU.src = silence(40);
     const p = AU.play();
@@ -395,7 +397,7 @@ function hush() {                                    // يُسكت كلّ شيء
 function playURL(u, rate) {
   return new Promise(res => {
     const t0 = Date.now(); let fin = false;
-    const me = { end: v => { if (fin) return; fin = true; if (PLAY === me) PLAY = null; AU.onended = AU.onerror = null; res(v); } };
+    const me = { au: 1, end: v => { if (fin) return; fin = true; if (PLAY === me) PLAY = null; AU.onended = AU.onerror = null; res(v); } };
     PLAY = me;
     AU.onended = () => me.end(Math.max(1, Math.round((AU.duration && isFinite(AU.duration) ? AU.duration * 1000 / (rate || 1) : Date.now() - t0))));
     AU.onerror = () => me.end(null);
@@ -403,6 +405,7 @@ function playURL(u, rate) {
     AU.defaultPlaybackRate = AU.playbackRate = rate || 1;
     AU.preservesPitch = AU.webkitPreservesPitch = true;
     const p = AU.play();
+    if (p && p.then) p.then(() => { AUok = true; }, () => {});
     if (p && p.catch) p.catch(e => { if (e && e.name === "AbortError") return; me.end(null); });
   });
 }
@@ -423,7 +426,10 @@ async function utter(it) {
     let u = null;
     try { u = await clipURL(c.id); } catch (e) {}
     if (utter.cur !== me) return 0;
-    if (u) { const ms = await playURL(u, c.rate); if (ms !== null) return ms; if (utter.cur !== me) return 0; }
+    if (u) {
+      const ms = await playURL(u, c.rate); if (ms !== null) return ms; if (utter.cur !== me) return 0;
+      if (document.hidden && DECK && DECK.state === "play") { DECK.pause(); return 0; }   // منعه النظام والشاشة مطفأة: نقف هنا بدل أن نمضي صامتين
+    }
   }
   const g = it.v ? VOX.genderOf(it.v) : S.voices.main === "m" ? "m" : "f";
   return speakP(it.text, { v: it.dv !== undefined ? it.dv : chosen(g) || mainVoice(), pitch: it.pitch || 1, rate: (it.slow ? .8 : 1) * SPEED[S.speed].dev });
@@ -485,12 +491,12 @@ class Deck {
   }
   pause() {
     this.state = "pause";
-    if (PLAY && AU && !AU.paused) AU.pause();             // نتوقّف في منتصف الجملة ونكمل منه
+    if (PLAY && PLAY.au) AU.pause();                      // نتوقّف في منتصف الجملة ونكمل منه
     else { this.tk++; hush(); this.held = true; }
     this.paint(); dock();
   }
   resume() {
-    if (PLAY && AU && AU.src && AU.paused && !this.held) { this.state = "play"; this.paint(); dock(); AU.play().catch(() => this.run()); return; }
+    if (PLAY && PLAY.au && !this.held) { this.state = "play"; this.paint(); dock(); AU.play().catch(() => this.run()); return; }
     this.held = false; this.run();
   }
   jump(d) {
@@ -815,7 +821,7 @@ function dirOf(html) {
   if (first && /[؀-ۿ]/.test(first[0])) return "rtl";             // يبدأ بالعربيّة فهو سطرٌ عربيّ مهما كثرت أمثلته
   return letters(t, /[A-Za-z]/g) > letters(t, /[؀-ۿ]/g) * 1.4 ? "ltr" : "rtl";
 }
-const LATIN = /[A-Za-z][A-Za-z0-9'’]*(?:(?:[ \-–/&+'’·]+|, |\. (?=[A-Z])|: (?=[a-z]))[A-Za-z0-9][A-Za-z0-9'’]*)*[?!…]*/g;
+const LATIN = /[A-Za-z][A-Za-z0-9'’]*(?:(?:[ \-–/&+'’·]+|, |(?:…|\.{3}) ?|\. (?=[A-Z])|: (?=[a-z]))[A-Za-z0-9][A-Za-z0-9'’]*)*[?!…]*/g;
 const ARABIC = /[؀-ۿ][؀-ۿ\s،؛]*[؀-ۿ]|[؀-ۿ]/g;
 function isolate(root) {
   const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), L = [];
@@ -1103,10 +1109,10 @@ async function viewHome() {
       /* الرسالة المفصّلة تظهر على الوحدة التالية مباشرةً فقط — فهي الخطوة الوحيدة الممكنة */
       const next = lock && (() => { const pv = COURSE.units.find(x => x.n === u.n - 1); return pv && !unitLock(pv); })();
       const pct = unitPct(u), t = S.tests[u.id], fin = pct === 100 || (t && t.passed);
-      const b = el("button", "unit" + (soon ? " soon" : "") + (lock ? " locked" : "") + (next ? " next" : "") + (u.pinned ? " pin" : "") + (fin && !lock ? " done" : ""));
+      const b = el("button", "unit" + (soon ? " soon" : "") + (lock ? " locked" : "") + (next ? " next" : "") + (u.pinned ? " pin" : "") + (fin && !lock ? " done" : "") + (nx && nx.u === u ? " now" : ""));
       b.type = "button";
-      b.appendChild(el("span", "ico", u.icon));
-      const m = el("span", "m", "<b>" + (u.n > 0 ? n2(u.n) + ". " : "") + u.title + "</b><span>" + (next ? lock : u.grammar) + "</span>");
+      b.appendChild(el("span", "ico", u.n > 0 ? n2(u.n) : u.id === "bank" ? I.cards : I.spk));
+      const m = el("span", "m", "<b>" + u.title + "</b><span>" + (next ? lock : u.grammar) + "</span>");
       isolate(m); b.appendChild(m);
       b.appendChild(el("span", "pct", soon ? "قريباً" : lock ? I.lock : fin ? I.ok : pct ? ring(pct, n2(pct) + "٪") : I.go));
       if (soon) b.addEventListener("click", () => toast("هذه الوحدة قيد الإعداد.", 1));
@@ -1215,8 +1221,6 @@ function weekChart() {
 /* ============================================================
    ٨) شاشة الوحدة
    ============================================================ */
-const KIND = { grammar: "قاعدة", vocab: "مفردات", listening: "استماع", reading: "قراءة", function: "لغة وظيفيّة", writing: "كتابة", test: "اختبار", phon: "صوتيّات" };
-
 async function viewUnit(id) {
   let U; try { U = await get(id); } catch (e) { app.innerHTML = ""; app.appendChild(offline("تعذّر تحميل الوحدة", () => viewUnit(id))); return; }
   topbar(U.title, U.subtitle, "#/");
@@ -1242,8 +1246,6 @@ async function viewUnit(id) {
     b.type = "button";
     b.appendChild(el("span", "n", rec ? I.ok : locked ? I.lock : n2(d.n)));
     const m = el("span", "m", "<b>" + d.title + "</b><span>" + (d.subtitle || "") + "</span>"); isolate(m); b.appendChild(m);
-    const kd = KIND[d.type] || KIND.grammar;
-    if (!d.title.startsWith(kd)) b.appendChild(el("span", "kind", kd));
     if (locked) b.addEventListener("click", () => toast("أنجِز أيّام الوحدة أوّلاً، أو ادخل اختبار التخطّي أسفل القائمة.", 1));
     else b.addEventListener("click", () => go("#/unit/" + id + "/" + d.n));
     days.appendChild(b);
@@ -2016,13 +2018,13 @@ function mergeFrom(txt) {
   } catch (e) {}
   save();
   const parts = [];
-  if (r.les) parts.push(n2(r.les) + " درساً");
-  if (r.tst) parts.push(n2(r.tst) + " اختباراً");
-  if (r.srs) parts.push(n2(r.srs) + " بطاقة مراجعة");
-  if (r.words) parts.push(n2(r.words) + " كلمة");
-  if (r.err) parts.push(n2(r.err) + " خطأً في المفكّرة");
-  if (wr) parts.push(n2(wr) + " مسوّدة كتابة");
-  toast(parts.length ? "✓ دُمج تقدّمك: أُضيف " + parts.join("، ") + "." : "✓ لا جديد — هذا الجهاز يعرف كلّ ما في الملف.");
+  if (r.les) parts.push(cnt(r.les, "درس", "درسان", "دروس", "درساً"));
+  if (r.tst) parts.push(cnt(r.tst, "اختبار", "اختباران", "اختبارات", "اختباراً"));
+  if (r.srs) parts.push(cnt(r.srs, "بطاقة مراجعة", "بطاقتا مراجعة", "بطاقات مراجعة"));
+  if (r.words) parts.push(cnt(r.words, "كلمة", "كلمتان", "كلمات"));
+  if (r.err) parts.push(cnt(r.err, "خطأ", "خطآن", "أخطاء", "خطأً") + " في المفكّرة");
+  if (wr) parts.push(cnt(wr, "مسوّدة كتابة", "مسوّدتا كتابة", "مسوّدات كتابة"));
+  toast(parts.length ? "دُمج تقدّمك، وأُضيف إليه: " + parts.join("، ") + "." : "لا جديد. هذا الجهاز يعرف كلّ ما في الملف.");
   return true;
 }
 
@@ -2052,7 +2054,7 @@ async function shareProgress() {
 }
 
 function viewBackup() {
-  topbar("نسخة تقدّمك", "النقل بين أجهزتك · التصدير والاستعادة", "#/");
+  topbar("نسخة تقدّمك", "النقل بين أجهزتك، والتصدير والاستعادة", "#/");
   app.innerHTML = "";
   const w = el("div", "wrap");
 
@@ -2063,9 +2065,9 @@ function viewBackup() {
   const sum = el("div", "note");
   sum.appendChild(el("h3", "", "ما في تقدّمك الآن"));
   const g = el("div", "bk-grid");
-  [["درساً أنجزته", done], ["عنصراً في التكرار", srs], ["اختباراً مجتازاً", tst],
-   ["يوماً في السلسلة", streakNow()]].forEach(([t, n]) =>
-    g.appendChild(el("div", "bk-s", "<b>" + n2(n) + "</b><span>" + t + "</span>")));
+  [["الدروس المنجزة", done], ["كلمات المراجعة", srs], ["اختبارات الوحدات", tst],
+   ["أيّام السلسلة", streakNow()]].forEach(([t, n]) =>
+    g.appendChild(el("div", "bk-s", "<span>" + t + "</span><b>" + (n ? n2(n) : "—") + "</b>")));
   sum.appendChild(g);
   sum.appendChild(el("div", "n-ar", "كلّ هذا محفوظٌ في متصفّح هذا الجهاز وحده. حذف التطبيق أو تغيير الجهاز يمحوه — ولا سبيل إلى استرجاعه إلّا من نسخةٍ أخذتها أنت."));
   w.appendChild(sum);
@@ -2073,7 +2075,7 @@ function viewBackup() {
   /* ---- النقل بين الأجهزة ---- */
   const tr = el("div", "note xfer");
   tr.appendChild(el("h3", "", "انقل تقدّمك إلى جهازك الآخر"));
-  tr.appendChild(el("div", "", "<b>على هذا الجهاز:</b> «أرسل تقدّمي» ثمّ اختر AirDrop واسم جهازك الآخر.<br><b>على الجهاز الآخر:</b> افتح التطبيق من أيقونته ، ثمّ الإعدادات، ثمّ هذه الشاشة، ثمّ «ادمج من ملف» واختر الملف <code>english-progress</code> من «التنزيلات»."));
+  tr.appendChild(el("div", "", "<b>على هذا الجهاز:</b> «أرسل تقدّمي» ثمّ اختر AirDrop واسم جهازك الآخر.<br><b>على الجهاز الآخر:</b> افتح التطبيق من أيقونته، ثمّ الإعدادات، ثمّ هذه الشاشة، ثمّ «ادمج من ملف» واختر الملف <code>english-progress</code> من «التنزيلات»."));
   const xr = el("div", "bk-row");
   const snd = el("button", "btn cta xfer-send", I.up + "أرسل تقدّمي"); snd.type = "button";
   snd.addEventListener("click", () => shareProgress());
@@ -2143,14 +2145,15 @@ function viewBackup() {
       rb.textContent = "اضغط ثانيةً لتأكيد الاستبدال";
       rb.classList.add("danger");
       const n = Object.keys(d.state.done || {}).length;
-      toast("النسخة سليمة (" + n2(n) + " درساً، بتاريخ " + (d.at || "").slice(0, 10) + "). اضغط ثانيةً للاستبدال.", 1);
+      toast("النسخة سليمة (" + cnt(n, "درس", "درسان", "دروس", "درساً") + "، بتاريخ " + (d.at || "").slice(0, 10) + "). اضغط ثانيةً للاستبدال.", 1);
       setTimeout(() => { if (armed) { armed = false; rb.textContent = "استعد هذه النسخة (استبدال)"; rb.classList.remove("danger"); } }, 8000);
       return;
     }
     try {
+      sealed = true;
       localStorage.setItem(KEY, JSON.stringify(d.state));
       if (d.writes) Object.keys(d.writes).forEach(k => { if (k.indexOf("wr:") === 0) localStorage.setItem(k, d.writes[k]); });
-    } catch (e) { return toast("تعذّرت الكتابة إلى التخزين.", 1); }
+    } catch (e) { sealed = false; return toast("تعذّرت الكتابة إلى التخزين.", 1); }
     toast("استُعيد تقدّمك — سيُعاد تحميل التطبيق.", 0);
     setTimeout(() => location.replace(location.pathname), 900);
   });
@@ -2414,7 +2417,7 @@ function rQuiz(b, bi, o) {
   function next() { i++; keep(); i < qs.length ? show(true) : done(); }
 
   function show(auto) {
-    const q = Q(i);
+    const q = w.q = Q(i);                                   // w.q: السؤال المعروض، تقرؤه الاختبارات الآليّة
     body.innerHTML = "";
     barW.querySelector("i").style.width = (i / qs.length * 100) + "%";
     meta.innerHTML = "<span>السؤال " + n2(i + 1) + " من " + n2(qs.length) + "</span><span>" + (right ? n2(right) + " صحيحة" : "") + "</span>";
